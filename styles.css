@@ -908,6 +908,388 @@ body {
   }
 }
 
+/* ---------- ART HERO (gambar latar) ---------- */
+.hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+  filter: brightness(1.12) saturate(1.06);
+  transform: scale(1.06);
+  will-change: transform;
+}
+
+.hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 42%, transparent 38%, rgba(5, 9, 11, 0.62) 100%),
+    linear-gradient(180deg, rgba(5, 9, 11, 0.5), rgba(5, 9, 11, 0.08) 40%, rgba(5, 9, 11, 0.9));
+}
+
+/* ---------- Spotlight mengikuti kursor ---------- */
+.spotlight {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70, 214, 143, 0.11), transparent 65%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+body.spot-on .spotlight {
+  opacity: 1;
+}
+
+/* ---------- Tilt 3D + glare mengikuti kursor ---------- */
+[data-tilt],
+[data-glare] {
+  position: relative;
+}
+
+[data-tilt] {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+[data-glare]::after,
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(120, 255, 190, 0.13),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+[data-glare]:hover::after,
+[data-tilt]:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Sapuan kilau (shine) ---------- */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.shine:hover::before {
+  left: 130%;
+}
+
+/* ---------- Bingkai gambar (frame) ---------- */
+.frame {
+  margin: 0;
+  padding: 10px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.frame-tag {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  z-index: 2;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(4, 12, 9, 0.72);
+  border: 1px solid rgba(89, 255, 176, 0.3);
+  color: var(--green-glow);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Seksi "Sang Doom" ---------- */
+.doom-grid {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(250px, 400px) 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.frame.tall {
+  aspect-ratio: 3 / 4;
+}
+
+.doom-copy {
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+
+.doom-copy p {
+  margin: 0;
+  color: #b9c9bf;
+  font-size: 1rem;
+}
+
+.doom-copy .doom-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: #ecf7f0;
+}
+
+.doom-copy .doom-lead em {
+  color: var(--green-glow);
+  font-style: normal;
+}
+
+.doom-traits {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.doom-traits li {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(70, 214, 143, 0.35);
+  background: rgba(70, 214, 143, 0.08);
+  color: var(--green-bright);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.doom-traits li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(46, 158, 107, 0.25);
+}
+
+/* ---------- Band gambar lebar (incursion) ---------- */
+.band {
+  position: relative;
+  margin-top: 70px;
+  min-height: 58vh;
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  border-block: 1px solid var(--glass-border);
+}
+
+.band img {
+  position: absolute;
+  left: 0;
+  top: -12%;
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  opacity: 0.82;
+  will-change: transform;
+}
+
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 9, 11, 0.5), transparent 35%, rgba(5, 9, 11, 0.88));
+}
+
+.band-cap {
+  position: relative;
+  z-index: 2;
+  margin: 0 20px 38px;
+  padding: 16px 28px;
+  max-width: 660px;
+  text-align: center;
+}
+
+.band-cap strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.06em;
+  color: var(--green-glow);
+  margin-bottom: 4px;
+}
+
+.band-cap span {
+  color: #c6d6cc;
+  font-size: 0.94rem;
+}
+
+/* ---------- Galeri kartu gambar ---------- */
+.gallery-strip {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.glass-card {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.glass-card .card-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #07130e;
+}
+
+.glass-card .card-art img,
+.glass-card .card-art svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.glass-card:hover .card-art img,
+.glass-card:hover .card-art svg {
+  transform: scale(1.07);
+}
+
+.glass-card .window-svg {
+  position: static;
+  transform: none;
+  width: 100%;
+  height: 100%;
+  opacity: 0.92;
+  filter: none;
+}
+
+.glass-card .card-body {
+  padding: 18px 20px 20px;
+}
+
+.glass-card .card-body h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  color: #ecf7f0;
+}
+
+.glass-card .card-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Efek hover tambahan ---------- */
+.char .avatar {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.char:hover .avatar {
+  transform: rotate(-5deg) scale(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 26px color-mix(in srgb, var(--c) 40%, transparent);
+}
+
+.fact .fact-ico {
+  transition: transform 0.3s ease;
+}
+
+.fact:hover .fact-ico {
+  transform: rotate(-10deg) scale(1.18);
+}
+
+.timeline li::before {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline li:hover::before {
+  transform: scale(1.3);
+  box-shadow: 0 0 22px rgba(89, 255, 176, 0.8);
+}
+
+.nav a:not(.is-active)::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 3px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--green-glow), transparent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.nav a {
+  position: relative;
+}
+
+.nav a:not(.is-active):hover::after {
+  transform: scaleX(1);
+}
+
+.quote,
+.fact,
+.glass-card,
+.frame {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@media (max-width: 800px) {
+  .doom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .frame.tall {
+    aspect-ratio: 4 / 5;
+    max-width: 420px;
+  }
+}
+
 /* ---------- Hormati prefers-reduced-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {

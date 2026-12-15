@@ -293,6 +293,7 @@ function buatKartu(k, i) {
   const tim = TIM[k.t];
   const li = document.createElement("li");
   li.className = "glass char";
+  li.setAttribute("data-glare", "");
   li.style.setProperty("--c", tim.warna);
   li.style.animationDelay = `${Math.min(i * 35, 700)}ms`;
   li.innerHTML = `
@@ -366,24 +367,92 @@ const ioNav = new IntersectionObserver(
 
 sections.forEach((s) => ioNav.observe(s));
 
-// ---------- 6. Parallax halus jendela kaca saat di-scroll ----------
+// ---------- 6. Efek kursor: spotlight, tilt 3D, parallax ----------
 
-const win = document.querySelector(".window-svg");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canHover =
+  matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion;
 
-if (win && !reduceMotion) {
-  let ticking = false;
+// Spotlight hijau lembut yang mengikuti kursor
+const spot = document.createElement("div");
+spot.className = "spotlight";
+document.body.append(spot);
+
+if (canHover) {
+  let px = 0;
+  let py = 0;
+  let raf = null;
+  addEventListener(
+    "pointermove",
+    (e) => {
+      px = e.clientX;
+      py = e.clientY;
+      document.body.classList.add("spot-on");
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        spot.style.transform = `translate(${px - 260}px, ${py - 260}px)`;
+        raf = null;
+      });
+    },
+    { passive: true }
+  );
+
+  // Glare mengikuti kursor; tilt 3D hanya untuk elemen [data-tilt]
+  let tiltEl = null;
+  addEventListener(
+    "pointermove",
+    (e) => {
+      const el = e.target.closest
+        ? e.target.closest("[data-tilt], [data-glare]")
+        : null;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty(
+          "--mx",
+          `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`
+        );
+        el.style.setProperty(
+          "--my",
+          `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`
+        );
+      }
+      const t = el && el.hasAttribute("data-tilt") ? el : null;
+      if (t !== tiltEl) {
+        if (tiltEl) tiltEl.style.transform = "";
+        tiltEl = t;
+      }
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width;
+      const fy = (e.clientY - r.top) / r.height;
+      t.style.transform =
+        `perspective(900px) rotateX(${((0.5 - fy) * 9).toFixed(2)}deg) ` +
+        `rotateY(${((fx - 0.5) * 11).toFixed(2)}deg)`;
+    },
+    { passive: true }
+  );
+}
+
+// Parallax halus: gambar latar hero + band incursion
+const heroImg = document.querySelector(".hero-art img");
+const bandImg = document.querySelector(".band img");
+
+if (!reduceMotion && (heroImg || bandImg)) {
+  let raf = null;
+  const jalan = () => {
+    raf = null;
+    if (heroImg) {
+      heroImg.style.transform = `scale(1.06) translateY(${scrollY * 0.1}px)`;
+    }
+    if (bandImg) {
+      const atas = bandImg.parentElement.getBoundingClientRect().top;
+      bandImg.style.transform = `translateY(${(atas * -0.07).toFixed(1)}px)`;
+    }
+  };
   addEventListener(
     "scroll",
     () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const y = Math.min(scrollY, innerHeight);
-        win.style.transform = `translate(-50%, calc(-50% + ${y * 0.12}px))`;
-        win.style.opacity = String(Math.max(0.6 - y / (innerHeight * 1.6), 0.12));
-        ticking = false;
-      });
+      if (!raf) raf = requestAnimationFrame(jalan);
     },
     { passive: true }
   );
