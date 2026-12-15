@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avengers: Doomsday — Kaca Doom</title>
+    <meta
+      name="description"
+      content="Fan-hub Avengers: Doomsday (rilis 18 Desember 2026): sinopsis, tokoh dari tiga semesta, fakta produksi, dan timeline — dalam tema gelap dengan kaca patri hijau khas poster Doomsday."
+    />
+    <meta property="og:title" content="Avengers: Doomsday — Kaca Doom" />
+    <meta
+      property="og:description"
+      content="Sinopsis, tokoh, fakta, dan timeline Avengers: Doomsday. Tema gelap + kaca patri hijau."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%23071310"/><path d="M32 9 C 19 9 13 20 13 31 L 13 43 C 13 51 21 56 32 56 C 43 56 51 51 51 43 L 51 31 C 51 20 45 9 32 9 Z" fill="%23123f2e" stroke="%232e9e6b" stroke-width="2"/><rect x="21" y="28" width="10" height="3.6" rx="1.8" fill="%2359ffb0"/><rect x="33" y="28" width="10" height="3.6" rx="1.8" fill="%2359ffb0"/></svg>'
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient: cahaya kabut hijau di belakang semua konten -->
+    <div class="ambient" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="blob blob-c"></span>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="atas">
+      <!-- Jendela kaca patri (inspirasi poster resmi Doomsday) -->
+      <svg
+        class="window-svg"
+        viewBox="0 0 600 800"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <clipPath id="archWindow">
+            <path
+              d="M 60 780 L 60 320 C 60 150 170 60 300 28 C 430 60 540 150 540 320 L 540 780 Z"
+            />
+          </clipPath>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <radialGradient id="medGlow">
+            <stop offset="0" stop-color="#46d68f" stop-opacity=".45" />
+            <stop offset="1" stop-color="#46d68f" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="helmGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1d4a37" />
+            <stop offset="1" stop-color="#0c231a" />
+          </linearGradient>
+        </defs>
+
+        <!-- Panel-panel kaca, dipotong mengikuti bentuk busur -->
+        <g clip-path="url(#archWindow)" stroke="#04100b" stroke-width="3">
+          <rect x="60" y="30" width="80" height="100" fill="#0d2b20" />
+          <rect x="140" y="30" width="80" height="100" fill="#103527" />
+          <rect x="220" y="30" width="80" height="100" fill="#2e9e6b" class="lit" />
+          <rect x="300" y="30" width="80" height="100" fill="#14655c" />
+          <rect x="380" y="30" width="80" height="100" fill="#0a231a" />
+          <rect x="460" y="30" width="80" height="100" fill="#103527" />
+
+          <rect x="60" y="130" width="80" height="100" fill="#103527" />
+          <rect x="140" y="130" width="80" height="100" fill="#0a231a" />
+          <rect x="220" y="130" width="80" height="100" fill="#14655c" />
+          <rect x="300" y="130" width="80" height="100" fill="#0d2b20" />
+          <rect x="380" y="130" width="80" height="100" fill="#37b87c" class="lit" />
+          <rect x="460" y="130" width="80" height="100" fill="#0d2b20" />
+
+          <rect x="60" y="230" width="80" height="100" fill="#16503a" />
+          <rect x="140" y="230" width="80" height="100" fill="#103527" />
+          <rect x="220" y="230" width="80" height="100" fill="#0d2b20" />
+          <rect x="300" y="230" width="80" height="100" fill="#0a231a" />
+          <rect x="380" y="230" width="80" height="100" fill="#14655c" />
+          <rect x="460" y="230" width="80" height="100" fill="#16503a" />
+
+          <rect x="60" y="330" width="80" height="100" fill="#0a231a" />
+          <rect x="140" y="330" width="80" height="100" fill="#14655c" />
+          <rect x="220" y="330" width="80" height="100" fill="#103527" />
+          <rect x="300" y="330" width="80" height="100" fill="#16503a" />
+          <rect x="380" y="330" width="80" height="100" fill="#0d2b20" />
+          <rect x="460" y="330" width="80" height="100" fill="#103527" />
+
+          <rect x="60" y="430" width="80" height="100" fill="#103527" />
+          <rect x="140" y="430" width="80" height="100" fill="#0d2b20" />
+          <rect x="220" y="430" width="80" height="100" fill="#0a231a" />
+          <rect x="300" y="430" width="80" height="100" fill="#0d2b20" />
+          <rect x="380" y="430" width="80" height="100" fill="#103527" />
+          <rect x="460" y="430" width="80" height="100" fill="#0a231a" />
+
+          <rect x="60" y="530" width="80" height="100" fill="#0d2b20" />
+          <rect x="140" y="530" width="80" height="100" fill="#103527" />
+          <rect x="220" y="530" width="80" height="100" fill="#14655c" />
+          <rect x="300" y="530" width="80" height="100" fill="#0a231a" />
+          <rect x="380" y="530" width="80" height="100" fill="#103527" />
+          <rect x="460" y="530" width="80" height="100" fill="#0d2b20" />
+
+          <rect x="60" y="630" width="80" height="100" fill="#103527" />
+          <rect x="140" y="630" width="80" height="100" fill="#0a231a" />
+          <rect x="220" y="630" width="80" height="100" fill="#103527" />
+          <rect x="300" y="630" width="80" height="100" fill="#14655c" />
+          <rect x="380" y="630" width="80" height="100" fill="#0a231a" />
+          <rect x="460" y="630" width="80" height="100" fill="#103527" />
+
+          <rect x="60" y="730" width="80" height="70" fill="#0a231a" />
+          <rect x="140" y="730" width="80" height="70" fill="#0d2b20" />
+          <rect x="220" y="730" width="80" height="70" fill="#0a231a" />
+          <rect x="300" y="730" width="80" height="70" fill="#0d2b20" />
+          <rect x="380" y="730" width="80" height="70" fill="#0a231a" />
+          <rect x="460" y="730" width="80" height="70" fill="#0d2b20" />
+        </g>
+
+        <!-- Panel-panel terang (memberi efek kaca menyala) -->
+        <g clip-path="url(#archWindow)">
+          <g filter="url(#glow)" class="lit-group">
+            <rect x="220" y="30" width="80" height="100" fill="#2e9e6b" opacity=".55" />
+            <rect x="380" y="130" width="80" height="100" fill="#37b87c" opacity=".5" />
+            <rect x="140" y="330" width="80" height="100" fill="#17907f" opacity=".4" />
+            <rect x="220" y="530" width="80" height="100" fill="#17907f" opacity=".35" />
+          </g>
+        </g>
+
+        <!-- Roset kecil di puncak busur -->
+        <g clip-path="url(#archWindow)">
+          <circle cx="300" cy="150" r="52" fill="#0c2c20" stroke="#04100b" stroke-width="4" />
+          <circle cx="300" cy="150" r="34" fill="#1a5f44" stroke="#04100b" stroke-width="3" />
+          <circle cx="300" cy="150" r="16" fill="#46d68f" opacity=".8" class="lit" />
+          <path d="M300 98 L300 202 M248 150 L352 150 M263 113 L337 187 M337 113 L263 187" stroke="#04100b" stroke-width="3" />
+        </g>
+
+        <!-- Bingkai batu + garis emas tipis -->
+        <path
+          d="M 60 780 L 60 320 C 60 150 170 60 300 28 C 430 60 540 150 540 320 L 540 780"
+          fill="none"
+          stroke="#0b1a14"
+          stroke-width="18"
+          stroke-linecap="round"
+        />
+        <path
+          d="M 74 780 L 74 324 C 74 162 178 76 300 44 C 422 76 526 162 526 324 L 526 780"
+          fill="none"
+          stroke="#d4af37"
+          stroke-opacity=".28"
+          stroke-width="2.5"
+        />
+
+        <!-- Medali topeng Doom di tengah -->
+        <g class="medallion" transform="translate(300 480)">
+          <circle r="120" fill="url(#medGlow)" />
+          <circle r="82" fill="#07130e" stroke="#2e9e6b" stroke-width="2.5" />
+          <circle r="82" fill="none" stroke="#d4af37" stroke-opacity=".3" stroke-width="1" />
+          <!-- topeng helm, digambar abstrak -->
+          <path
+            d="M0 -50 C -24 -50 -35 -30 -35 -12 L -35 16 C -35 36 -20 46 0 46 C 20 46 35 36 35 16 L 35 -12 C 35 -30 24 -50 0 -50 Z"
+            fill="url(#helmGrad)"
+            stroke="#3ddc97"
+            stroke-width="2"
+          />
+          <path d="M0 -40 L 0 -22" stroke="#3ddc97" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="-22" y="-14" width="16" height="5.5" rx="2.75" fill="#59ffb0" filter="url(#glow)" />
+          <rect x="6" y="-14" width="16" height="5.5" rx="2.75" fill="#59ffb0" filter="url(#glow)" />
+          <path
+            d="M-26 10 h 11 M -26 19 h 11 M 15 10 h 11 M 15 19 h 11"
+            stroke="#3ddc97"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            opacity=".85"
+          />
+        </g>
+      </svg>
+
+      <div class="hero-inner">
+        <p class="overline reveal">Marvel Studios · Fase Enam · Film ke-39 MCU</p>
+        <h1 class="title reveal">
+          <span class="t-small">AVENGERS</span>
+          <span class="t-big">DOOMSDAY</span>
+        </h1>
+        <p class="tagline reveal">
+          Semesta-sermesta bertabrakan. Semua jalan bermuara pada satu takhta
+          bertonjeng: <strong>Doctor Doom</strong>.
+        </p>
+
+        <div class="countdown reveal" id="countdown" role="timer" aria-label="Hitung mundur menuju rilis">
+          <div class="cd-cell glass"><span id="cd-hari">–</span><small>Hari</small></div>
+          <div class="cd-cell glass"><span id="cd-jam">–</span><small>Jam</small></div>
+          <div class="cd-cell glass"><span id="cd-menit">–</span><small>Menit</small></div>
+          <div class="cd-cell glass"><span id="cd-detik">–</span><small>Detik</small></div>
+        </div>
+        <p class="cd-selesai glass" id="cd-selesai" hidden>🎬 Sedang tayang di bioskop!</p>
+
+        <p class="tgl reveal">Rilis bioskop: <strong>18 Desember 2026</strong></p>
+        <a class="cta reveal" href="#sinopsis">Masuk ke Multiverse ↓</a>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+    </header>
+
+    <!-- ================= NAV ================= -->
+    <nav class="nav glass" aria-label="Navigasi seksi">
+      <a href="#sinopsis">Sinopsis</a>
+      <a href="#tokoh">Tokoh</a>
+      <a href="#kutipan">Kata Mereka</a>
+      <a href="#fakta">Fakta</a>
+      <a href="#timeline">Timeline</a>
+    </nav>
+
+    <main>
+      <!-- ================= SINOPSIS ================= -->
+      <section id="sinopsis" class="section">
+        <p class="kicker reveal">01 · Sinopsis</p>
+        <h2 class="reveal">Tiga Semesta, Satu Kiamat</h2>
+        <p class="lead reveal">
+          Empat belas bulan setelah peristiwa <em>Thunderbolts*</em>, multiverse sedang
+          runtuh. Heroes dari tiga semesta berbeda mulai tertarik satu sama lain —
+          karena satu ancaman yang bisa menghapus semuanya.
+        </p>
+
+        <div class="universe-grid">
+          <article class="glass uni reveal">
+            <span class="uni-tag">Earth-616</span>
+            <h3>Avengers, Wakandans &amp; New Avengers</h3>
+            <p>
+              Tim-tim utama semesta utama — termasuk Steve Rogers, yang kembali dari
+              akhirat 1940-an untuk satu misi terakhir.
+            </p>
+          </article>
+          <article class="glass uni reveal">
+            <span class="uni-tag">Earth-828</span>
+            <h3>Fantastic Four &amp; Latveria</h3>
+            <p>
+              Kediaman Reed Richards, Sue Storm, Johnny Storm, dan Ben Grimm —
+              sekaligus takhta Doctor Doom, sahabat lama Reed yang kini berdiri
+              di sisi berseberangan.
+            </p>
+          </article>
+          <article class="glass uni reveal">
+            <span class="uni-tag">Earth-10005</span>
+            <h3>X-Men</h3>
+            <p>
+              Magneto, Professor X, Cyclops, Mystique, Beast, Nightcrawler, dan
+              Gambit menyeberang dari semesta film X-Men legendaris 20th Century Fox.
+            </p>
+          </article>
+        </div>
+
+        <p class="lead reveal">
+          Semuanya berkonvergensi menghadapi ancaman eksistensial:
+          <strong>Victor von Doom</strong> — raja Latveria, jenius sains, penyihir
+          agung — di kala multiverse runtuh. Doom digambarkan para sineas sebagai
+          antagonis <em>Gothic</em>, lebih digerakkan ego daripada Thanos, dan
+          "luka mendalam" oleh trauma kehilangan seorang anak.
+        </p>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ================= TOKOH ================= -->
+      <section id="tokoh" class="section">
+        <p class="kicker reveal">02 · Tokoh</p>
+        <h2 class="reveal">Wajah-Wajah Multiverse</h2>
+        <p class="lead reveal">
+          Lebih dari 30 karakter dari berbagai semesta. Saring berdasarkan tim:
+        </p>
+
+        <div class="chips reveal" role="group" aria-label="Filter tokoh berdasarkan tim">
+          <button class="chip is-active" data-team="semua" type="button">Semua</button>
+          <button class="chip" data-team="doom" type="button">Doom</button>
+          <button class="chip" data-team="f4" type="button">Fantastic Four</button>
+          <button class="chip" data-team="xmen" type="button">X-Men</button>
+          <button class="chip" data-team="avengers" type="button">Avengers</button>
+          <button class="chip" data-team="wakanda" type="button">Wakanda &amp; Talokan</button>
+        </div>
+
+        <ul id="karakter" class="cast-grid" aria-live="polite"></ul>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ================= KUTIPAN ================= -->
+      <section id="kutipan" class="section">
+        <p class="kicker reveal">03 · Kata Mereka</p>
+        <h2 class="reveal">Dari Balik Topeng</h2>
+        <div class="quote-grid">
+          <blockquote class="glass quote reveal">
+            <p>"Seorang master manipulator dengan aura 'bumi hangus'."</p>
+            <footer>— Robert Downey Jr., menggambarkan Doctor Doom</footer>
+          </blockquote>
+          <blockquote class="glass quote reveal">
+            <p>"Doom itu Gothic — dan lebih digerakkan ego daripada Thanos."</p>
+            <footer>— Anthony &amp; Joe Russo, sutradara</footer>
+          </blockquote>
+          <blockquote class="glass quote reveal">
+            <p>
+              Trauma kehilangan seorang anak membuat Doom memeluk sihir gelap dan
+              membina kebencian terhadap kosmos apa adanya.
+            </p>
+            <footer>— Russo brothers, soal latar belakang Doom</footer>
+          </blockquote>
+          <blockquote class="glass quote reveal">
+            <p>"Professor X adalah hati nurani film ini."</p>
+            <footer>— Joe Russo, tentang Patrick Stewart</footer>
+          </blockquote>
+          <blockquote class="glass quote reveal">
+            <p>"Doomsday berlabuh pada Yelena Belova."</p>
+            <footer>— Kevin Feige, producer</footer>
+          </blockquote>
+          <blockquote class="glass quote reveal">
+            <p>
+              "Downey menyampaikan emosi Doom lewat topengnya — melalui mata."
+            </p>
+            <footer>— catatan produksi, soal metode akting RDJ</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ================= FAKTA ================= -->
+      <section id="fakta" class="section">
+        <p class="kicker reveal">04 · Fakta</p>
+        <h2 class="reveal">Doomsday dalam Angka</h2>
+        <div class="fact-grid">
+          <article class="glass fact reveal">
+            <span class="fact-ico">🎬</span>
+            <h3>Rilis</h3>
+            <p>
+              18 Desember 2026 (AS). Premiere dunia 14 Desember 2026 di Intuit Dome,
+              Los Angeles.
+            </p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">⏱️</span>
+            <h3>150 menit</h3>
+            <p>Durasi resmi film — 2,5 jam perang melawan Doom.</p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">💰</span>
+            <h3>± $400 juta</h3>
+            <p>Salah satu film termahal yang pernah diproduksi sepanjang sejarah.</p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">🎥</span>
+            <h3>Russo Bersaudara</h3>
+            <p>Anthony &amp; Joe Russo menyutradarai; naskah Stephen McFeely &amp; Michael Waldron.</p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">🎼</span>
+            <h3>Alan Silvestri</h3>
+            <p>Komposer legenda MCU — dari Avengers 2012 hingga Endgame — kembali.</p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">🎞️</span>
+            <h3>Film ke-39 MCU</h3>
+            <p>Klimaks Fase Enam dan penutup arc besar The Multiverse Saga.</p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">🏭</span>
+            <h3>Pinewood &amp; Bahrain</h3>
+            <p>Syuting April–September 2025 di Pinewood Studios, Inggris, plus lokasi di Bahrain.</p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">🕊️</span>
+            <h3>Peran Terakhir Stewart</h3>
+            <p>Patrick Stewart sebagai Professor X — performa layar lebar terakhirnya (meninggal Oktober 2026).</p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">🔮</span>
+            <h3>Secret Wars</h3>
+            <p>Lanjutannya, Avengers: Secret Wars, rilis 17 Desember 2027.</p>
+          </article>
+          <article class="glass fact reveal">
+            <span class="fact-ico">🪟</span>
+            <h3>Inspirasi Tema Ini</h3>
+            <p>
+              Poster resmi Doomsday menampilkan Victor von Doom berdiri di depan
+              jendela kaca patri hijau — inilah "tema kaca" situs ini.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span></span></div>
+
+      <!-- ================= TIMELINE ================= -->
+      <section id="timeline" class="section">
+        <p class="kicker reveal">05 · Timeline</p>
+        <h2 class="reveal">Jalan Menuju Doomsday</h2>
+        <ol class="timeline">
+          <li class="reveal">
+            <span class="tl-date">2025</span>
+            <div class="glass tl-card">
+              <h3>Thunderbolts*</h3>
+              <p>New Avengers lahir — titik awal cerita, 14 bulan sebelum Doomsday.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">Juli 2025</span>
+            <div class="glass tl-card">
+              <h3>The Fantastic Four: First Steps</h3>
+              <p>Reed, Sue, Johnny, dan Ben resmi bergabung dengan MCU dari Earth-828.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">Apr – Sep 2025</span>
+            <div class="glass tl-card">
+              <h3>Syuting Doomsday</h3>
+              <p>Produksi di Pinewood Studios (Inggris) dan Bahrain.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">14 Des 2026</span>
+            <div class="glass tl-card">
+              <h3>Premiere Dunia</h3>
+              <p>Intuit Dome, Los Angeles — Doom diperkenalkan ke dunia.</p>
+            </div>
+          </li>
+          <li class="tl-now reveal">
+            <span class="tl-date">18 Des 2026</span>
+            <div class="glass tl-card">
+              <h3>🎬 Rilis Bioskop</h3>
+              <p>Avengers: Doomsday — tayang di seluruh AS.</p>
+            </div>
+          </li>
+          <li class="reveal">
+            <span class="tl-date">17 Des 2027</span>
+            <div class="glass tl-card">
+              <h3>Avengers: Secret Wars</h3>
+              <p>Perang rahasia semesta — penutup The Multiverse Saga.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="glass foot-card reveal">
+        <p class="foot-title">Avengers: Doomsday — <span>Kaca Doom</span></p>
+        <p>
+          Fan project, bukan situs resmi Marvel. Fakta berdasarkan Wikipedia per
+          Desember 2026. Tema gelap + kaca patri hijau, terinspirasi poster resmi film.
+        </p>
+        <p class="foot-credit">
+          <a href="#atas">↑ Kembali ke atas</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

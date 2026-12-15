@@ -1,0 +1,385 @@
+/* ============================================
+   AVENGERS: DOOMSDAY — KACA DOOM
+   Countdown rilis, filter tokoh, scroll reveal
+   ============================================ */
+
+// ---------- 1. Hitung mundur menuju rilis (18 Desember 2026) ----------
+
+const TARGET = new Date(2026, 11, 18, 0, 0, 0); // bulan ke-11 = Desember
+
+const cdEls = {
+  hari: document.getElementById("cd-hari"),
+  jam: document.getElementById("cd-jam"),
+  menit: document.getElementById("cd-menit"),
+  detik: document.getElementById("cd-detik"),
+};
+const cdBox = document.getElementById("countdown");
+const cdSelesai = document.getElementById("cd-selesai");
+
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+
+/** Kembalikan false kalau waktu rilis sudah lewat. */
+function tick() {
+  const sisa = TARGET.getTime() - Date.now();
+  if (sisa <= 0) {
+    cdBox.hidden = true;
+    cdSelesai.hidden = false;
+    return false;
+  }
+  const totalDetik = Math.floor(sisa / 1000);
+  cdEls.hari.textContent = pad(Math.floor(totalDetik / 86400));
+  cdEls.jam.textContent = pad(Math.floor((totalDetik % 86400) / 3600));
+  cdEls.menit.textContent = pad(Math.floor((totalDetik % 3600) / 60));
+  cdEls.detik.textContent = pad(totalDetik % 60);
+  return true;
+}
+
+if (tick()) {
+  const timer = setInterval(() => {
+    if (!tick()) clearInterval(timer);
+  }, 1000);
+}
+
+// ---------- 2. Data tokoh ----------
+
+// Warna aksen per tim (dipakai kartu karakter lewat CSS var --c).
+const TIM = {
+  doom: { label: "Latveria", warna: "#3ddc97" },
+  f4: { label: "Fantastic Four", warna: "#58a6ff" },
+  xmen: { label: "X-Men", warna: "#ffd23f" },
+  avengers: { label: "Avengers", warna: "#e05656" },
+  wakanda: { label: "Wakanda & Talokan", warna: "#a78bfa" },
+};
+
+// n = nama tokoh, a = aktor, t = kunci tim, d = deskripsi singkat
+const KARAKTER = [
+  // --- Doom ---
+  {
+    n: "Doctor Doom",
+    a: "Robert Downey Jr.",
+    t: "doom",
+    d: "Raja Latveria; jenius sains sekaligus penyihir agung. Master manipulator dengan aura 'bumi hangus'.",
+  },
+
+  // --- Fantastic Four (Earth-828) ---
+  {
+    n: "Reed Richards / Mister Fantastic",
+    a: "Pedro Pascal",
+    t: "f4",
+    d: "Pemimpin Fantastic Four. Sahabat kampus Doom yang kini berjalan di sisi berlawanan.",
+  },
+  {
+    n: "Sue Storm / Invisible Woman",
+    a: "Vanessa Kirby",
+    t: "f4",
+    d: "Medan gaya dan tembus pandang. Setelah nyaris mati, ia justru kehilangan rasa takutnya.",
+  },
+  {
+    n: "Johnny Storm / Human Torch",
+    a: "Joseph Quinn",
+    t: "f4",
+    d: "Menguasai api dan bisa terbang. Adik Sue yang paling meledak-ledak.",
+  },
+  {
+    n: "Ben Grimm / The Thing",
+    a: "Ebon Moss-Bachrach",
+    t: "f4",
+    d: "Kulit batu oranye dan kekuatan super. Sahabat terbaik Reed.",
+  },
+
+  // --- X-Men (Earth-10005) ---
+  {
+    n: "Magneto",
+    a: "Ian McKellen",
+    t: "xmen",
+    d: "Mengendalikan medan magnet. Sahabat tertua Charles Xavier.",
+  },
+  {
+    n: "Professor X",
+    a: "Patrick Stewart",
+    t: "xmen",
+    d: "Telepati, pendiri sekolah X-Men. Peranan layar lebar terakhir Patrick Stewart.",
+  },
+  {
+    n: "Cyclops",
+    a: "James Marsden",
+    t: "xmen",
+    d: "Pemimpin X-Men; beam optik dari visor-nya tak pernah meleset.",
+  },
+  {
+    n: "Mystique",
+    a: "Rebecca Romijn",
+    t: "xmen",
+    d: "Mutant shapeshifter; kali ini bertarung dengan gaya martial arts.",
+  },
+  {
+    n: "Beast",
+    a: "Kelsey Grammer",
+    t: "xmen",
+    d: "Mutant berbulu biru: otak cerdas, cakar, dan akrobatik.",
+  },
+  {
+    n: "Nightcrawler",
+    a: "Alan Cumming",
+    t: "xmen",
+    d: "Bisa teleportasi. Make-up-nya kini cuma 1,5 jam, bukan 5 jam.",
+  },
+  {
+    n: "Gambit",
+    a: "Channing Tatum",
+    t: "xmen",
+    d: "Kartu plasma bermulut Cajun; kali ini jauh lebih serius.",
+  },
+
+  // --- Avengers & New Avengers (Earth-616) ---
+  {
+    n: "Captain America",
+    a: "Anthony Mackie",
+    t: "avengers",
+    d: "Sam Wilson memimpin generasi Avengers yang baru.",
+  },
+  {
+    n: "Steve Rogers / Nomad",
+    a: "Chris Evans",
+    t: "avengers",
+    d: "Kapten pertama kembali dari akhirat 1940-an. 'Ada alasan nyata kenapa Steve dibutuhkan sekarang'.",
+  },
+  {
+    n: "Thor",
+    a: "Chris Hemsworth",
+    t: "avengers",
+    d: "Dewa petir; kembali ke mode warrior-nya Infinity War.",
+  },
+  {
+    n: "Ant-Man",
+    a: "Paul Rudd",
+    t: "avengers",
+    d: "Scott Lang; bisa mengecil atau membesar sesuai mood pertempuran.",
+  },
+  {
+    n: "Yelena Belova / Black Widow",
+    a: "Florence Pugh",
+    t: "avengers",
+    d: "Menjadi jangkar emosional Doomsday, kata Kevin Feige.",
+  },
+  {
+    n: "Bucky Barnes",
+    a: "Sebastian Stan",
+    t: "avengers",
+    d: "Pemimpin de facto New Avengers.",
+  },
+  {
+    n: "Red Guardian",
+    a: "David Harbour",
+    t: "avengers",
+    d: "Super soldier Rusia; ayahanda Yelena yang canggung.",
+  },
+  {
+    n: "U.S. Agent",
+    a: "Wyatt Russell",
+    t: "avengers",
+    d: "John Walker, mantan Captain America yang keras kepala.",
+  },
+  {
+    n: "Shang-Chi",
+    a: "Simu Liu",
+    t: "avengers",
+    d: "Pemegang Ten Rings; lebih dewasa dan percaya diri.",
+  },
+  {
+    n: "Kate Bishop",
+    a: "Hailee Steinfeld",
+    t: "avengers",
+    d: "Pemanah ulung; protégé Hawkeye.",
+  },
+  {
+    n: "Falcon",
+    a: "Danny Ramirez",
+    t: "avengers",
+    d: "Joaquin Torres; mitra terbang Sam Wilson.",
+  },
+  {
+    n: "Sentry",
+    a: "Lewis Pullman",
+    t: "avengers",
+    d: "Bob Reynolds dan sisi gelap Void; diklaim lebih kuat dari seluruh Avengers.",
+  },
+  {
+    n: "Ghost",
+    a: "Hannah John-Kamen",
+    t: "avengers",
+    d: "Ava Starr; bisa menembus benda padat.",
+  },
+  {
+    n: "Peggy Carter",
+    a: "Hayley Atwell",
+    t: "avengers",
+    d: "'Detak jantung' kisah cinta Steve Rogers.",
+  },
+  {
+    n: "Loki",
+    a: "Tom Hiddleston",
+    t: "avengers",
+    d: "Varian God of Stories; penjaga multiverse di End of Time.",
+  },
+  {
+    n: "Cassie Lang",
+    a: "Kathryn Newton",
+    t: "avengers",
+    d: "Putri Scott Lang dengan suit pemubah ukuran sendiri.",
+  },
+  {
+    n: "Mobius M. Mobius",
+    a: "Owen Wilson",
+    t: "avengers",
+    d: "Petugas TVA; tahu banyak soal keruntuhan waktu.",
+  },
+  {
+    n: "Love",
+    a: "India Rose Hemsworth",
+    t: "avengers",
+    d: "Putri angkat Thor; kecil-kecil cabe rawit.",
+  },
+
+  // --- Wakanda & Talokan ---
+  {
+    n: "Shuri / Black Panther",
+    a: "Letitia Wright",
+    t: "wakanda",
+    d: "Ilmuwan Wakanda; kini memikul mantel Black Panther sepenuhnya.",
+  },
+  {
+    n: "M'Baku",
+    a: "Winston Duke",
+    t: "wakanda",
+    d: "Petarung perkasa, raja Wakanda.",
+  },
+  {
+    n: "Namor",
+    a: "Tenoch Huerta Mejía",
+    t: "wakanda",
+    d: "Raja Talokan; mutant bersayap mata kaki yang galak.",
+  },
+  {
+    n: "Namora",
+    a: "Mabel Cadena",
+    t: "wakanda",
+    d: "Sepupu Namor; pejuang sekaligus tangan kanannya.",
+  },
+  {
+    n: "Attuma",
+    a: "Alex Livinalli",
+    t: "wakanda",
+    d: "Prajurit Talokan; sekutu dekat Namor.",
+  },
+];
+
+// ---------- 3. Render kartu + filter ----------
+
+const listEl = document.getElementById("karakter");
+
+function inisial(nama) {
+  return nama
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((kata) => kata[0])
+    .join("")
+    .toUpperCase();
+}
+
+function buatKartu(k, i) {
+  const tim = TIM[k.t];
+  const li = document.createElement("li");
+  li.className = "glass char";
+  li.style.setProperty("--c", tim.warna);
+  li.style.animationDelay = `${Math.min(i * 35, 700)}ms`;
+  li.innerHTML = `
+    <div class="avatar" aria-hidden="true">${inisial(k.n)}</div>
+    <h3>${k.n}</h3>
+    <p class="actor">${k.a}</p>
+    <p class="desc">${k.d}</p>
+    <span class="tag">${tim.label}</span>
+  `;
+  return li;
+}
+
+function render(team) {
+  listEl.textContent = "";
+  const data =
+    team === "semua" ? KARAKTER : KARAKTER.filter((k) => k.t === team);
+  const frag = document.createDocumentFragment();
+  data.forEach((k, i) => frag.append(buatKartu(k, i)));
+  listEl.append(frag);
+}
+
+render("semua");
+
+document.querySelectorAll(".chip").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach((b) => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
+    render(btn.dataset.team);
+  });
+});
+
+// ---------- 4. Scroll reveal ----------
+
+const io = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      }
+    }
+  },
+  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+);
+
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+// ---------- 5. Nav aktif sesuai seksi yang terlihat ----------
+
+const navLinks = [...document.querySelectorAll(".nav a")];
+const sections = navLinks
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+
+const ioNav = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      navLinks.forEach((a) =>
+        a.classList.toggle("is-active", a.getAttribute("href") === `#${e.target.id}`)
+      );
+    }
+  },
+  { rootMargin: "-45% 0px -50% 0px" }
+);
+
+sections.forEach((s) => ioNav.observe(s));
+
+// ---------- 6. Parallax halus jendela kaca saat di-scroll ----------
+
+const win = document.querySelector(".window-svg");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (win && !reduceMotion) {
+  let ticking = false;
+  addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(scrollY, innerHeight);
+        win.style.transform = `translate(-50%, calc(-50% + ${y * 0.12}px))`;
+        win.style.opacity = String(Math.max(0.6 - y / (innerHeight * 1.6), 0.12));
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+}
