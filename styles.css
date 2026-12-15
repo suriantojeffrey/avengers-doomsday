@@ -542,10 +542,10 @@ body {
 }
 
 .char {
-  padding: 22px 20px 18px;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 6px;
   animation: pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   transition:
     transform 0.3s ease,
@@ -568,22 +568,51 @@ body {
     0 0 26px color-mix(in srgb, var(--c) 16%, transparent);
 }
 
-.avatar {
-  width: 54px;
-  height: 54px;
-  margin-bottom: 8px;
+/* Gambar resmi karakter di atas kartu; inisial jadi fallback */
+.char-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0a1a13;
+}
+
+.char-init {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  border-radius: 16px;
   font-family: var(--font-display);
-  font-size: 1.3rem;
-  letter-spacing: 0.05em;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 18%, transparent);
-  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 18px color-mix(in srgb, var(--c) 18%, transparent);
+  font-size: 3.6rem;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--c) 82%, #ffffff);
+  background: radial-gradient(
+    circle at 50% 28%,
+    color-mix(in srgb, var(--c) 26%, transparent),
+    #0a1a13 72%
+  );
+  text-shadow: 0 0 24px color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+.char-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform 0.6s ease;
+}
+
+.char:hover .char-art img {
+  transform: scale(1.07);
+}
+
+.char-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
 }
 
 .char h3 {
@@ -815,6 +844,14 @@ body {
 
 .foot-card {
   padding: 34px 28px;
+}
+
+.foot-logo {
+  width: min(240px, 70%);
+  height: auto;
+  margin: 0 auto 14px;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(70, 214, 143, 0.35));
 }
 
 .foot-title {
@@ -1221,17 +1258,6 @@ body.spot-on .spotlight {
 }
 
 /* ---------- Efek hover tambahan ---------- */
-.char .avatar {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.char:hover .avatar {
-  transform: rotate(-5deg) scale(1.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 26px color-mix(in srgb, var(--c) 40%, transparent);
-}
-
 .fact .fact-ico {
   transition: transform 0.3s ease;
 }

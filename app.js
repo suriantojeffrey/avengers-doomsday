@@ -276,6 +276,46 @@ const KARAKTER = [
   },
 ];
 
+// Nama tokoh -> kunci file gambar resmi dari marvel.com (assets/karakter/).
+// Yang tidak ada di peta otomatis memakai panel inisial beraksen warna tim.
+const KUNCI_GAMBAR = {
+  "Doctor Doom": "doom",
+  "Reed Richards / Mister Fantastic": "reed",
+  "Sue Storm / Invisible Woman": "sue",
+  "Johnny Storm / Human Torch": "johnny",
+  "Ben Grimm / The Thing": "ben",
+  Magneto: "magneto",
+  "Professor X": "xavier",
+  Cyclops: "cyclops",
+  Mystique: "mystique",
+  Beast: "beast",
+  Nightcrawler: "nightcrawler",
+  Gambit: "gambit",
+  "Captain America": "captain-america",
+  "Steve Rogers / Nomad": "steve-rogers",
+  Thor: "thor",
+  "Ant-Man": "ant-man",
+  "Yelena Belova / Black Widow": "yelena",
+  "Bucky Barnes": "bucky",
+  "Red Guardian": "red-guardian",
+  "U.S. Agent": "us-agent",
+  "Shang-Chi": "shang-chi",
+  "Kate Bishop": "kate-bishop",
+  Falcon: "falcon",
+  Sentry: "sentry",
+  Ghost: "ghost",
+  "Peggy Carter": "peggy",
+  Loki: "loki",
+  "Cassie Lang": "cassie",
+  "Mobius M. Mobius": "mobius",
+  Love: "love",
+  "Shuri / Black Panther": "shuri",
+  "M'Baku": "mbaku",
+  Namor: "namor",
+  Namora: "namora",
+  Attuma: "attuma",
+};
+
 // ---------- 3. Render kartu + filter ----------
 
 const listEl = document.getElementById("karakter");
@@ -291,17 +331,26 @@ function inisial(nama) {
 
 function buatKartu(k, i) {
   const tim = TIM[k.t];
+  const kunci = KUNCI_GAMBAR[k.n];
+  const gambar = kunci
+    ? `<img src="assets/karakter/${kunci}.webp" alt="" loading="lazy" onerror="this.remove()" />`
+    : "";
   const li = document.createElement("li");
   li.className = "glass char";
   li.setAttribute("data-glare", "");
   li.style.setProperty("--c", tim.warna);
   li.style.animationDelay = `${Math.min(i * 35, 700)}ms`;
   li.innerHTML = `
-    <div class="avatar" aria-hidden="true">${inisial(k.n)}</div>
-    <h3>${k.n}</h3>
-    <p class="actor">${k.a}</p>
-    <p class="desc">${k.d}</p>
-    <span class="tag">${tim.label}</span>
+    <div class="char-art">
+      <span class="char-init" aria-hidden="true">${inisial(k.n)}</span>
+      ${gambar}
+    </div>
+    <div class="char-body">
+      <h3>${k.n}</h3>
+      <p class="actor">${k.a}</p>
+      <p class="desc">${k.d}</p>
+      <span class="tag">${tim.label}</span>
+    </div>
   `;
   return li;
 }
