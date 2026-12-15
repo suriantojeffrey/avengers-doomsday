@@ -347,14 +347,19 @@ const sections = navLinks
   .map((a) => document.querySelector(a.getAttribute("href")))
   .filter(Boolean);
 
+// Simpan seksi yang sedang lewat garis pantau; aktif = seksi pertama yang
+// terlihat, kosongkan kalau tidak ada (mencegah status "nyangkut" di atas).
+const terlihat = new Set();
 const ioNav = new IntersectionObserver(
   (entries) => {
     for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      navLinks.forEach((a) =>
-        a.classList.toggle("is-active", a.getAttribute("href") === `#${e.target.id}`)
-      );
+      if (e.isIntersecting) terlihat.add(e.target.id);
+      else terlihat.delete(e.target.id);
     }
+    const aktif = sections.find((s) => terlihat.has(s.id));
+    navLinks.forEach((a) =>
+      a.classList.toggle("is-active", !!aktif && a.getAttribute("href") === `#${aktif.id}`)
+    );
   },
   { rootMargin: "-45% 0px -50% 0px" }
 );
