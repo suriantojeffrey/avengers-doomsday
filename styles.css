@@ -2651,3 +2651,57 @@ body {
 .marquee-track span {
   color: rgba(217, 232, 221, 0.3);
 }
+
+/* ============================================================
+   REFRESH 7 — warna dasar #152416 dengan gradasi:
+   lebih terang pucuk layar, mendingin & menghitam ke bawah.
+   ============================================================ */
+
+:root {
+  --bg: #152416;
+}
+
+body {
+  background:
+    radial-gradient(1300px 900px at 50% -12%, #1f3722 0%, transparent 62%),
+    radial-gradient(1000px 800px at 10% 28%, #182b19 0%, transparent 55%),
+    radial-gradient(1100px 850px at 90% 78%, #101f10 0%, transparent 60%),
+    linear-gradient(180deg, #182a19 0%, #152416 45%, #0c170d 100%);
+}
+
+.ambient::after {
+  background: radial-gradient(
+    120% 95% at 50% 42%,
+    transparent 46%,
+    rgba(3, 7, 3, 0.78) 100%
+  );
+}
+
+.hero-art::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 19, 11, 0.95) 0%,
+      rgba(11, 19, 11, 0.8) 34%,
+      rgba(11, 19, 11, 0.28) 62%,
+      rgba(11, 19, 11, 0.1) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(11, 19, 11, 0.6),
+      rgba(11, 19, 11, 0.14) 40%,
+      rgba(11, 19, 11, 0.95)
+    );
+}
+
+.char-init {
+  background: radial-gradient(
+    circle at 50% 28%,
+    color-mix(in srgb, var(--c) 26%, transparent),
+    #101d10 72%
+  );
+}
+
+.glass-card .card-art {
+  background: #101d10;
+}
