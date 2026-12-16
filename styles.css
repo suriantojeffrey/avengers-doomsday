@@ -2705,3 +2705,228 @@ body {
 .glass-card .card-art {
   background: #101d10;
 }
+
+/* ============================================================
+   REFRESH 8 — background kembali ke versi gelap; warna #152416
+   (beserta gradasi turun-temurunnya) dipakai pada font & tombol.
+   ============================================================ */
+
+:root {
+  --bg: #05120b;
+  --g-hi: #2c4a33;
+  --g-mid: #152416;
+  --g-lo: #0d1a0f;
+}
+
+body {
+  background:
+    radial-gradient(1100px 750px at 82% -10%, rgba(16, 160, 100, 0.035), transparent 60%),
+    radial-gradient(900px 650px at 8% 18%, rgba(10, 80, 55, 0.03), transparent 55%),
+    radial-gradient(1200px 900px at 50% 115%, rgba(3, 12, 7, 0.88), transparent 60%),
+    var(--bg);
+}
+
+.ambient::after {
+  background: radial-gradient(120% 95% at 50% 42%, transparent 46%, rgba(1, 4, 2, 0.92) 100%);
+}
+
+.hero-art::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 10, 6, 0.97) 0%,
+      rgba(4, 10, 6, 0.86) 34%,
+      rgba(4, 10, 6, 0.3) 62%,
+      rgba(4, 10, 6, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 10, 6, 0.68),
+      rgba(4, 10, 6, 0.14) 40%,
+      rgba(4, 10, 6, 0.97)
+    );
+}
+
+.char-init {
+  background: radial-gradient(
+    circle at 50% 28%,
+    color-mix(in srgb, var(--c) 26%, transparent),
+    #0a1a13 72%
+  );
+}
+
+.glass-card .card-art {
+  background: #07130e;
+}
+
+/* ---------- Tombol & pil: isian gradasi #152416 ---------- */
+.pill,
+.cta,
+.chip.is-active {
+  background: linear-gradient(160deg, #23402a 0%, #152416 55%, #0d1a0f 100%);
+  border: 1px solid rgba(70, 110, 80, 0.55);
+  color: #d9e8dd;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.pill:hover,
+.cta:hover,
+.chip.is-active:hover {
+  background: linear-gradient(160deg, #2c4f35 0%, #1b2d1c 55%, #101f12 100%);
+  border-color: rgba(90, 140, 100, 0.7);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 22px rgba(44, 74, 51, 0.35);
+}
+
+.dot {
+  background: rgba(21, 36, 22, 0.6);
+  border-color: rgba(70, 110, 80, 0.5);
+}
+
+/* ---------- Judul besar: metalik menukik ke #152416 ---------- */
+.t-big {
+  background: linear-gradient(
+    180deg,
+    #cfe0d2 0%,
+    #6f9c7c 42%,
+    #2c4a33 68%,
+    #152416 88%,
+    #0d1a0f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 16px rgba(21, 36, 22, 0.5))
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5));
+}
+
+.section h2,
+.foot-big {
+  background: linear-gradient(
+    180deg,
+    #e6f0e8 0%,
+    #9dbfa8 48%,
+    #4a7a58 72%,
+    #152416 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Teks aksen kecil: gradasi #152416 ---------- */
+.kicker,
+.cap,
+.tl-date,
+.logo span,
+.foot-top {
+  background: linear-gradient(90deg, #4a7a58 0%, #2c4a33 60%, #152416 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav a.is-active {
+  background: linear-gradient(90deg, #6f9c7c 0%, #2c4a33 70%, #152416 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.statement-text em,
+.doom-stage-copy .doom-lead em,
+.tagline strong,
+.band-cap strong {
+  background: linear-gradient(120deg, #6f9c7c 0%, #2c4a33 70%, #152416 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cd-cell span {
+  background: linear-gradient(180deg, #9dbfa8 0%, #4a7a58 55%, #152416 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(74, 122, 88, 0.25));
+}
+
+/* ---------- Label pill di dalam kartu ---------- */
+.uni-tag,
+.doom-traits li,
+.frame-tag,
+.char .tag {
+  background: linear-gradient(160deg, #23402a 0%, #152416 60%, #0d1a0f 100%);
+  border: 1px solid rgba(70, 110, 80, 0.5);
+  color: #cfe0d2;
+}
+
+/* ---------- Ornamen kecil ikut keluarga #152416 ---------- */
+.kicker::before {
+  color: #2c4a33;
+}
+
+.quote::before {
+  color: rgba(74, 122, 88, 0.3);
+}
+
+.divider span {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(44, 74, 51, 0.45),
+    rgba(74, 122, 88, 0.3),
+    transparent
+  );
+}
+
+.divider span::after {
+  background:
+    radial-gradient(circle 2.6px at 30% 50%, #4a7a58 98%, transparent),
+    radial-gradient(circle 2.6px at 70% 50%, #4a7a58 98%, transparent);
+}
+
+.timeline li::before {
+  background: radial-gradient(circle at 35% 35%, #4a7a58, #152416);
+  box-shadow: 0 0 12px rgba(44, 74, 51, 0.4);
+}
+
+.timeline li:hover::before {
+  box-shadow: 0 0 20px rgba(74, 122, 88, 0.5);
+}
+
+.sig path {
+  stroke: #4a7a58;
+}
+
+.cursor-dot {
+  background: #4a7a58;
+}
+
+.cursor-ring {
+  border-color: rgba(74, 122, 88, 0.45);
+}
+
+body.link-hover .cursor-ring {
+  border-color: #4a7a58;
+}
+
+.progress {
+  background: linear-gradient(90deg, #152416, #4a7a58);
+}
+
+.spotlight {
+  background: radial-gradient(circle, rgba(74, 122, 88, 0.07), transparent 65%);
+}
+
+.intro {
+  background: linear-gradient(160deg, #1f3722 0%, #152416 60%, #0d1a0f 100%);
+  color: #d9e8dd;
+}
+
+.intro-label {
+  color: #9dbfa8;
+}
