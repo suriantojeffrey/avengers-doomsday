@@ -5,24 +5,24 @@
 
 :root {
   --bg: #05090b;
-  --txt: #e6efe9;
-  --muted: #93a89e;
-  --green: #2e9e6b;
-  --green-bright: #46d68f;
-  --green-glow: #59ffb0;
-  --teal: #17907f;
-  --gold: #d4af37;
-  --steel: #9fb4ab;
+  --txt: #dde6e0;
+  --muted: #8b9c93;
+  --green: #3c7a62;
+  --green-bright: #7fae97;
+  --green-glow: #9ccdb4;
+  --teal: #2e6f63;
+  --gold: #a9946a;
+  --steel: #93a49b;
   --glass-bg: linear-gradient(
     160deg,
     rgba(255, 255, 255, 0.055),
     rgba(255, 255, 255, 0.018) 45%,
     rgba(70, 214, 143, 0.03)
   );
-  --glass-border: rgba(120, 220, 175, 0.14);
-  --glass-border-hi: rgba(120, 220, 175, 0.38);
+  --glass-border: rgba(150, 190, 172, 0.1);
+  --glass-border-hi: rgba(150, 190, 172, 0.24);
   --radius: 18px;
-  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-quote: "Cormorant Garamond", Georgia, serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -47,9 +47,9 @@ body {
   line-height: 1.65;
   color: var(--txt);
   background:
-    radial-gradient(1100px 750px at 82% -10%, rgba(23, 144, 127, 0.13), transparent 60%),
-    radial-gradient(900px 650px at 8% 18%, rgba(46, 158, 107, 0.1), transparent 55%),
-    radial-gradient(1200px 900px at 50% 115%, rgba(18, 63, 46, 0.2), transparent 60%),
+    radial-gradient(1100px 750px at 82% -10%, rgba(23, 100, 88, 0.08), transparent 60%),
+    radial-gradient(900px 650px at 8% 18%, rgba(46, 110, 90, 0.06), transparent 55%),
+    radial-gradient(1200px 900px at 50% 115%, rgba(18, 63, 46, 0.12), transparent 60%),
     var(--bg);
   overflow-x: hidden;
 }
@@ -78,7 +78,7 @@ body {
   position: absolute;
   border-radius: 50%;
   filter: blur(90px);
-  opacity: 0.5;
+  opacity: 0.32;
   animation: drift 36s ease-in-out infinite alternate;
 }
 
@@ -87,7 +87,7 @@ body {
   height: 46vmax;
   left: -14vmax;
   top: -10vmax;
-  background: radial-gradient(circle, rgba(46, 158, 107, 0.32), transparent 65%);
+  background: radial-gradient(circle, rgba(60, 122, 98, 0.26), transparent 65%);
 }
 
 .blob-b {
@@ -95,7 +95,7 @@ body {
   height: 38vmax;
   right: -12vmax;
   top: 22vh;
-  background: radial-gradient(circle, rgba(23, 144, 127, 0.3), transparent 65%);
+  background: radial-gradient(circle, rgba(46, 111, 99, 0.24), transparent 65%);
   animation-duration: 44s;
   animation-delay: -8s;
 }
@@ -105,7 +105,7 @@ body {
   height: 42vmax;
   left: 24vw;
   bottom: -18vmax;
-  background: radial-gradient(circle, rgba(64, 120, 90, 0.26), transparent 65%);
+  background: radial-gradient(circle, rgba(74, 102, 88, 0.2), transparent 65%);
   animation-duration: 52s;
   animation-delay: -20s;
 }
@@ -149,7 +149,7 @@ body {
   height: auto;
   transform: translate(-50%, -50%);
   opacity: 0.6;
-  filter: drop-shadow(0 0 70px rgba(70, 214, 143, 0.16));
+  filter: saturate(0.8) drop-shadow(0 0 70px rgba(127, 174, 151, 0.1));
   pointer-events: none;
 }
 
@@ -223,23 +223,23 @@ body {
 
 .t-big {
   display: block;
-  font-size: clamp(3.4rem, 12.5vw, 9.6rem);
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  text-indent: 0.06em;
+  font-size: clamp(3.2rem, 11.5vw, 8.6rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
   background: linear-gradient(
     180deg,
-    #f4fcf6 0%,
-    #a5e9c6 34%,
-    #2e9e6b 60%,
-    #8fdcbc 80%,
-    #14452f 100%
+    #e8f2ec 0%,
+    #b7d8c6 38%,
+    #55836d 66%,
+    #9dbfae 84%,
+    #16352a 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 26px rgba(70, 214, 143, 0.28))
-    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 0 18px rgba(127, 174, 151, 0.16))
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4));
 }
 
 .tagline {
@@ -278,7 +278,7 @@ body {
   line-height: 1;
   color: var(--green-glow);
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 18px rgba(89, 255, 176, 0.45);
+  text-shadow: 0 0 14px rgba(156, 205, 180, 0.22);
 }
 
 .cd-cell small {
@@ -312,8 +312,8 @@ body {
   margin-top: 30px;
   padding: 13px 30px;
   border-radius: 999px;
-  border: 1px solid rgba(89, 255, 176, 0.4);
-  background: linear-gradient(160deg, rgba(89, 255, 176, 0.16), rgba(46, 158, 107, 0.1));
+  border: 1px solid rgba(156, 205, 180, 0.32);
+  background: linear-gradient(160deg, rgba(156, 205, 180, 0.1), rgba(60, 122, 98, 0.12));
   color: var(--green-glow);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -327,8 +327,8 @@ body {
 
 .cta:hover {
   transform: translateY(-3px);
-  border-color: rgba(89, 255, 176, 0.75);
-  box-shadow: 0 10px 34px rgba(46, 158, 107, 0.3);
+  border-color: rgba(156, 205, 180, 0.5);
+  box-shadow: 0 10px 34px rgba(60, 122, 98, 0.22);
 }
 
 .hero-fade {
@@ -396,11 +396,11 @@ body {
 .section h2 {
   margin: 0 0 18px;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2.4rem, 6.5vw, 4.2rem);
-  line-height: 1;
-  letter-spacing: 0.03em;
-  color: #ecf7f0;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5.6vw, 3.6rem);
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  color: #e4ede7;
 }
 
 .lead {
@@ -431,8 +431,8 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(70, 214, 143, 0.35),
-    rgba(212, 175, 55, 0.3),
+    rgba(127, 174, 151, 0.25),
+    rgba(169, 148, 106, 0.22),
     transparent
   );
 }
@@ -446,7 +446,7 @@ body {
   height: 8px;
   transform: translate(-50%, -50%) rotate(45deg);
   background: var(--bg);
-  border: 1px solid rgba(70, 214, 143, 0.5);
+  border: 1px solid rgba(127, 174, 151, 0.35);
 }
 
 /* ---------- Synopsis: tiga semesta ---------- */
@@ -477,8 +477,8 @@ body {
   display: inline-block;
   padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(70, 214, 143, 0.35);
-  background: rgba(70, 214, 143, 0.08);
+  border: 1px solid rgba(127, 174, 151, 0.3);
+  background: rgba(127, 174, 151, 0.07);
   color: var(--green-bright);
   font-size: 0.74rem;
   font-weight: 700;
@@ -586,7 +586,7 @@ body {
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 3.2rem;
   letter-spacing: 0.06em;
   color: color-mix(in srgb, var(--c) 82%, #ffffff);
@@ -595,7 +595,7 @@ body {
     color-mix(in srgb, var(--c) 26%, transparent),
     #0a1a13 72%
   );
-  text-shadow: 0 0 24px color-mix(in srgb, var(--c) 45%, transparent);
+  text-shadow: 0 0 24px color-mix(in srgb, var(--c) 25%, transparent);
 }
 
 .char-art img {
@@ -685,7 +685,7 @@ body {
   font-family: Georgia, serif;
   font-size: 4.4rem;
   line-height: 1;
-  color: rgba(70, 214, 143, 0.35);
+  color: rgba(127, 174, 151, 0.25);
 }
 
 .quote p {
@@ -731,7 +731,7 @@ body {
   display: block;
   font-size: 1.6rem;
   margin-bottom: 10px;
-  filter: drop-shadow(0 0 12px rgba(70, 214, 143, 0.35));
+  filter: drop-shadow(0 0 12px rgba(127, 174, 151, 0.2));
 }
 
 .fact h3 {
@@ -783,16 +783,16 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #46d68f, #14452f);
+  background: radial-gradient(circle at 35% 35%, #7fae97, #16352a);
   border: 2px solid #06130d;
-  box-shadow: 0 0 14px rgba(70, 214, 143, 0.55);
+  box-shadow: 0 0 14px rgba(127, 174, 151, 0.35);
 }
 
 .tl-date {
   display: inline-block;
   margin-bottom: 8px;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.02rem;
   letter-spacing: 0.1em;
   color: var(--green-bright);
@@ -828,18 +828,18 @@ body {
 @keyframes ping {
   0% {
     box-shadow:
-      0 0 0 0 rgba(89, 255, 176, 0.5),
-      0 0 14px rgba(70, 214, 143, 0.55);
+      0 0 0 0 rgba(156, 205, 180, 0.4),
+      0 0 14px rgba(127, 174, 151, 0.35);
   }
   70% {
     box-shadow:
-      0 0 0 12px rgba(89, 255, 176, 0),
-      0 0 14px rgba(70, 214, 143, 0.55);
+      0 0 0 12px rgba(156, 205, 180, 0),
+      0 0 14px rgba(127, 174, 151, 0.35);
   }
   100% {
     box-shadow:
-      0 0 0 0 rgba(89, 255, 176, 0),
-      0 0 14px rgba(70, 214, 143, 0.55);
+      0 0 0 0 rgba(156, 205, 180, 0),
+      0 0 14px rgba(127, 174, 151, 0.35);
   }
 }
 
@@ -860,12 +860,12 @@ body {
   height: auto;
   margin: 0 auto 14px;
   display: block;
-  filter: drop-shadow(0 0 18px rgba(70, 214, 143, 0.35));
+  filter: drop-shadow(0 0 18px rgba(127, 174, 151, 0.22));
 }
 
 .foot-title {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.5rem;
   letter-spacing: 0.06em;
   margin: 0 0 10px;
@@ -968,7 +968,7 @@ body {
   height: 100%;
   object-fit: cover;
   opacity: 0.88;
-  filter: brightness(1.12) saturate(1.06);
+  filter: brightness(1) saturate(0.82);
   transform: scale(1.06);
   will-change: transform;
 }
@@ -991,7 +991,7 @@ body {
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(70, 214, 143, 0.11), transparent 65%);
+  background: radial-gradient(circle, rgba(126, 178, 155, 0.07), transparent 65%);
   pointer-events: none;
   mix-blend-mode: screen;
   opacity: 0;
@@ -1022,7 +1022,7 @@ body.spot-on .spotlight {
   border-radius: inherit;
   background: radial-gradient(
     260px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(120, 255, 190, 0.13),
+    rgba(150, 200, 175, 0.09),
     transparent 62%
   );
   opacity: 0;
@@ -1082,7 +1082,7 @@ body.spot-on .spotlight {
   padding: 6px 14px;
   border-radius: 999px;
   background: rgba(4, 12, 9, 0.72);
-  border: 1px solid rgba(89, 255, 176, 0.3);
+  border: 1px solid rgba(156, 205, 180, 0.25);
   color: var(--green-glow);
   font-size: 0.76rem;
   font-weight: 600;
@@ -1144,7 +1144,7 @@ body.spot-on .spotlight {
 
 .doom-stage-copy .doom-lead {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(1.3rem, 2.9vw, 1.95rem);
   line-height: 1.35;
   letter-spacing: 0.04em;
@@ -1168,8 +1168,8 @@ body.spot-on .spotlight {
 .doom-traits li {
   padding: 7px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(70, 214, 143, 0.35);
-  background: rgba(70, 214, 143, 0.08);
+  border: 1px solid rgba(127, 174, 151, 0.28);
+  background: rgba(127, 174, 151, 0.07);
   color: var(--green-bright);
   font-size: 0.82rem;
   font-weight: 600;
@@ -1178,7 +1178,7 @@ body.spot-on .spotlight {
 
 .doom-traits li:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(46, 158, 107, 0.25);
+  box-shadow: 0 6px 18px rgba(60, 122, 98, 0.18);
 }
 
 /* ---------- Band gambar lebar (incursion) ---------- */
@@ -1222,7 +1222,7 @@ body.spot-on .spotlight {
 .band-cap strong {
   display: block;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.4rem;
   letter-spacing: 0.06em;
   color: var(--green-glow);
@@ -1275,7 +1275,7 @@ body.spot-on .spotlight {
   width: 100%;
   height: 100%;
   opacity: 0.92;
-  filter: none;
+  filter: saturate(0.85);
 }
 
 .glass-card .card-body {

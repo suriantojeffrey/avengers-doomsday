@@ -46,11 +46,11 @@ if (tick()) {
 
 // Warna aksen per tim (dipakai kartu karakter lewat CSS var --c).
 const TIM = {
-  doom: { label: "Latveria", warna: "#3ddc97" },
-  f4: { label: "Fantastic Four", warna: "#58a6ff" },
-  xmen: { label: "X-Men", warna: "#ffd23f" },
-  avengers: { label: "Avengers", warna: "#e05656" },
-  wakanda: { label: "Wakanda & Talokan", warna: "#a78bfa" },
+  doom: { label: "Latveria", warna: "#7fb89a" },
+  f4: { label: "Fantastic Four", warna: "#7fa3c4" },
+  xmen: { label: "X-Men", warna: "#c8b478" },
+  avengers: { label: "Avengers", warna: "#c48383" },
+  wakanda: { label: "Wakanda & Talokan", warna: "#a396c4" },
 };
 
 // n = nama tokoh, a = aktor, t = kunci tim, d = deskripsi singkat
