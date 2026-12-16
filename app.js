@@ -1,9 +1,9 @@
 /* ============================================
    AVENGERS: DOOMSDAY — KACA DOOM
-   Countdown rilis, filter tokoh, scroll reveal
+   Countdown, cast filter, scroll reveal, cursor FX
    ============================================ */
 
-// ---------- 1. Hitung mundur menuju rilis (18 Desember 2026) ----------
+// ---------- 1. Countdown ke rilis (18 Des 2026) ----------
 
 const TARGET = new Date(2026, 11, 18, 0, 0, 0); // bulan ke-11 = Desember
 
@@ -60,7 +60,7 @@ const KARAKTER = [
     n: "Doctor Doom",
     a: "Robert Downey Jr.",
     t: "doom",
-    d: "Raja Latveria; jenius sains sekaligus penyihir agung. Master manipulator dengan aura 'bumi hangus'.",
+    d: "King of Latveria; science genius and archmage. A master manipulator with a 'scorched-earth' aura.",
   },
 
   // --- Fantastic Four (Earth-828) ---
@@ -68,25 +68,25 @@ const KARAKTER = [
     n: "Reed Richards / Mister Fantastic",
     a: "Pedro Pascal",
     t: "f4",
-    d: "Pemimpin Fantastic Four. Sahabat kampus Doom yang kini berjalan di sisi berlawanan.",
+    d: "Leader of the Fantastic Four. Doom's college friend, now on the opposite side.",
   },
   {
     n: "Sue Storm / Invisible Woman",
     a: "Vanessa Kirby",
     t: "f4",
-    d: "Medan gaya dan tembus pandang. Setelah nyaris mati, ia justru kehilangan rasa takutnya.",
+    d: "Force fields and invisibility. After brushing death, she has lost her fear.",
   },
   {
     n: "Johnny Storm / Human Torch",
     a: "Joseph Quinn",
     t: "f4",
-    d: "Menguasai api dan bisa terbang. Adik Sue yang paling meledak-ledak.",
+    d: "Controls fire and flies. Sue's hot-headed younger brother.",
   },
   {
     n: "Ben Grimm / The Thing",
     a: "Ebon Moss-Bachrach",
     t: "f4",
-    d: "Kulit batu oranye dan kekuatan super. Sahabat terbaik Reed.",
+    d: "Orange rock skin and super strength. Reed's best friend.",
   },
 
   // --- X-Men (Earth-10005) ---
@@ -94,43 +94,43 @@ const KARAKTER = [
     n: "Magneto",
     a: "Ian McKellen",
     t: "xmen",
-    d: "Mengendalikan medan magnet. Sahabat tertua Charles Xavier.",
+    d: "Commands magnetic fields. Charles Xavier's oldest friend.",
   },
   {
     n: "Professor X",
     a: "Patrick Stewart",
     t: "xmen",
-    d: "Telepati, pendiri sekolah X-Men. Peranan layar lebar terakhir Patrick Stewart.",
+    d: "Telepath; founder of the X-Men. Patrick Stewart's final on-screen role.",
   },
   {
     n: "Cyclops",
     a: "James Marsden",
     t: "xmen",
-    d: "Pemimpin X-Men; beam optik dari visor-nya tak pernah meleset.",
+    d: "X-Men leader; his visor's optic beam never misses.",
   },
   {
     n: "Mystique",
     a: "Rebecca Romijn",
     t: "xmen",
-    d: "Mutant shapeshifter; kali ini bertarung dengan gaya martial arts.",
+    d: "Shapeshifting mutant; fights with a martial-arts style this time.",
   },
   {
     n: "Beast",
     a: "Kelsey Grammer",
     t: "xmen",
-    d: "Mutant berbulu biru: otak cerdas, cakar, dan akrobatik.",
+    d: "Blue-furred mutant: brilliant mind, claws, acrobatics.",
   },
   {
     n: "Nightcrawler",
     a: "Alan Cumming",
     t: "xmen",
-    d: "Bisa teleportasi. Make-up-nya kini cuma 1,5 jam, bukan 5 jam.",
+    d: "Teleports; his makeup now takes 1.5 hours, not 5.",
   },
   {
     n: "Gambit",
     a: "Channing Tatum",
     t: "xmen",
-    d: "Kartu plasma bermulut Cajun; kali ini jauh lebih serius.",
+    d: "Cajun-accented card chargers; far more serious here.",
   },
 
   // --- Avengers & New Avengers (Earth-616) ---
@@ -138,109 +138,109 @@ const KARAKTER = [
     n: "Captain America",
     a: "Anthony Mackie",
     t: "avengers",
-    d: "Sam Wilson memimpin generasi Avengers yang baru.",
+    d: "Sam Wilson leads a new generation of Avengers.",
   },
   {
     n: "Steve Rogers / Nomad",
     a: "Chris Evans",
     t: "avengers",
-    d: "Kapten pertama kembali dari akhirat 1940-an. 'Ada alasan nyata kenapa Steve dibutuhkan sekarang'.",
+    d: "The first Captain, back from the 1940s — 'there is a real reason these heroes need Steve now'.",
   },
   {
     n: "Thor",
     a: "Chris Hemsworth",
     t: "avengers",
-    d: "Dewa petir; kembali ke mode warrior-nya Infinity War.",
+    d: "God of thunder; back in the warrior mindset of Infinity War.",
   },
   {
     n: "Ant-Man",
     a: "Paul Rudd",
     t: "avengers",
-    d: "Scott Lang; bisa mengecil atau membesar sesuai mood pertempuran.",
+    d: "Scott Lang; shrinks or grows to fit the fight.",
   },
   {
     n: "Yelena Belova / Black Widow",
     a: "Florence Pugh",
     t: "avengers",
-    d: "Menjadi jangkar emosional Doomsday, kata Kevin Feige.",
+    d: "The emotional anchor of Doomsday, per Kevin Feige.",
   },
   {
     n: "Bucky Barnes",
     a: "Sebastian Stan",
     t: "avengers",
-    d: "Pemimpin de facto New Avengers.",
+    d: "De facto leader of the New Avengers.",
   },
   {
     n: "Red Guardian",
     a: "David Harbour",
     t: "avengers",
-    d: "Super soldier Rusia; ayahanda Yelena yang canggung.",
+    d: "Russian super soldier; Yelena's awkward father figure.",
   },
   {
     n: "U.S. Agent",
     a: "Wyatt Russell",
     t: "avengers",
-    d: "John Walker, mantan Captain America yang keras kepala.",
+    d: "John Walker, the stubborn former Captain America.",
   },
   {
     n: "Shang-Chi",
     a: "Simu Liu",
     t: "avengers",
-    d: "Pemegang Ten Rings; lebih dewasa dan percaya diri.",
+    d: "Wielder of the Ten Rings; older and more self-assured.",
   },
   {
     n: "Kate Bishop",
     a: "Hailee Steinfeld",
     t: "avengers",
-    d: "Pemanah ulung; protégé Hawkeye.",
+    d: "Master archer; Hawkeye's protégée.",
   },
   {
     n: "Falcon",
     a: "Danny Ramirez",
     t: "avengers",
-    d: "Joaquin Torres; mitra terbang Sam Wilson.",
+    d: "Joaquin Torres; Sam Wilson's flying partner.",
   },
   {
     n: "Sentry",
     a: "Lewis Pullman",
     t: "avengers",
-    d: "Bob Reynolds dan sisi gelap Void; diklaim lebih kuat dari seluruh Avengers.",
+    d: "Bob Reynolds and the dark half, the Void; said to outpower every Avenger combined.",
   },
   {
     n: "Ghost",
     a: "Hannah John-Kamen",
     t: "avengers",
-    d: "Ava Starr; bisa menembus benda padat.",
+    d: "Ava Starr; phases through solid matter.",
   },
   {
     n: "Peggy Carter",
     a: "Hayley Atwell",
     t: "avengers",
-    d: "'Detak jantung' kisah cinta Steve Rogers.",
+    d: "The beating heart of Steve's love story.",
   },
   {
     n: "Loki",
     a: "Tom Hiddleston",
     t: "avengers",
-    d: "Varian God of Stories; penjaga multiverse di End of Time.",
+    d: "The God of Stories variant; guardian of the multiverse.",
   },
   {
     n: "Cassie Lang",
     a: "Kathryn Newton",
     t: "avengers",
-    d: "Putri Scott Lang dengan suit pemubah ukuran sendiri.",
+    d: "Scott Lang's daughter, with her own size-shifting suit.",
   },
   {
     n: "Mobius M. Mobius",
     a: "Owen Wilson",
     t: "avengers",
-    d: "Petugas TVA; tahu banyak soal keruntuhan waktu.",
+    d: "TVA officer; knows more about time's collapse than he lets on.",
   },
   {
     n: "Love",
     a: "India Rose Hemsworth",
     t: "avengers",
-    d: "Putri angkat Thor; kecil-kecil cabe rawit.",
+    d: "Thor's adopted daughter; small but ferocious.",
   },
 
   // --- Wakanda & Talokan ---
@@ -248,31 +248,31 @@ const KARAKTER = [
     n: "Shuri / Black Panther",
     a: "Letitia Wright",
     t: "wakanda",
-    d: "Ilmuwan Wakanda; kini memikul mantel Black Panther sepenuhnya.",
+    d: "Wakandan scientist; now fully bearing the Black Panther mantle.",
   },
   {
     n: "M'Baku",
     a: "Winston Duke",
     t: "wakanda",
-    d: "Petarung perkasa, raja Wakanda.",
+    d: "Mighty warrior; king of Wakanda.",
   },
   {
     n: "Namor",
     a: "Tenoch Huerta Mejía",
     t: "wakanda",
-    d: "Raja Talokan; mutant bersayap mata kaki yang galak.",
+    d: "King of Talokan; a fierce mutant with ankle wings.",
   },
   {
     n: "Namora",
     a: "Mabel Cadena",
     t: "wakanda",
-    d: "Sepupu Namor; pejuang sekaligus tangan kanannya.",
+    d: "Namor's cousin; warrior and his right hand.",
   },
   {
     n: "Attuma",
     a: "Alex Livinalli",
     t: "wakanda",
-    d: "Prajurit Talokan; sekutu dekat Namor.",
+    d: "Talokanil warrior; a close ally of Namor.",
   },
 ];
 
@@ -309,7 +309,6 @@ const KUNCI_GAMBAR = {
   "Cassie Lang": "cassie",
   "Mobius M. Mobius": "mobius",
   Love: "love",
-  "Shuri / Black Panther": "shuri",
   "M'Baku": "mbaku",
   Namor: "namor",
   Namora: "namora",

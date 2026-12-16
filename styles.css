@@ -2568,3 +2568,86 @@ body {
     animation: none;
   }
 }
+
+/* ============================================================
+   REFRESH 6 — basis dark green yang lebih gelap lagi.
+   ============================================================ */
+
+:root {
+  --bg: #05120b;
+  --txt: #d9e8dd;
+  --muted: #7c9080;
+  --line: rgba(16, 160, 100, 0.13);
+  --glass-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.022),
+    rgba(255, 255, 255, 0.008) 45%,
+    rgba(16, 140, 90, 0.015)
+  );
+  --glass-border: rgba(140, 200, 170, 0.1);
+}
+
+body {
+  background:
+    radial-gradient(1100px 750px at 82% -10%, rgba(16, 160, 100, 0.035), transparent 60%),
+    radial-gradient(900px 650px at 8% 18%, rgba(10, 80, 55, 0.03), transparent 55%),
+    radial-gradient(1200px 900px at 50% 115%, rgba(3, 12, 7, 0.88), transparent 60%),
+    var(--bg);
+}
+
+.ambient::after {
+  background: radial-gradient(120% 95% at 50% 42%, transparent 40%, rgba(1, 4, 2, 0.92) 100%);
+}
+
+.blob-a {
+  background: radial-gradient(circle, rgba(14, 80, 54, 0.18), transparent 65%);
+}
+.blob-b {
+  background: radial-gradient(circle, rgba(8, 60, 46, 0.16), transparent 65%);
+}
+.blob-c {
+  background: radial-gradient(circle, rgba(16, 70, 48, 0.13), transparent 65%);
+}
+
+.glass {
+  box-shadow:
+    0 22px 58px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hero-art::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 10, 6, 0.97) 0%,
+      rgba(4, 10, 6, 0.86) 34%,
+      rgba(4, 10, 6, 0.3) 62%,
+      rgba(4, 10, 6, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 10, 6, 0.68),
+      rgba(4, 10, 6, 0.14) 40%,
+      rgba(4, 10, 6, 0.97)
+    );
+}
+
+.fog {
+  background:
+    radial-gradient(42% 30% at 30% 72%, rgba(120, 190, 160, 0.045), transparent 70%),
+    radial-gradient(36% 28% at 76% 38%, rgba(100, 170, 145, 0.035), transparent 70%);
+}
+
+.divider span {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16, 160, 100, 0.24),
+    rgba(201, 169, 89, 0.16),
+    transparent
+  );
+}
+
+.marquee-track span {
+  color: rgba(217, 232, 221, 0.3);
+}
