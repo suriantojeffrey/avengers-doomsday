@@ -2052,3 +2052,151 @@ body.link-hover .cursor-ring {
     transform: none;
   }
 }
+
+/* ============================================================
+   REFRESH 3 — aksen emerald tua ala Doctor Doom (menggantikan
+   lime). Teks aksen memakai emerald lebih terang biar terbaca;
+   elemen struktural memakai emerald tua yang gelap.
+   ============================================================ */
+
+:root {
+  --volt: #0e9c66;
+  --line: rgba(14, 156, 102, 0.16);
+}
+
+body {
+  background:
+    radial-gradient(1100px 750px at 82% -10%, rgba(14, 156, 102, 0.06), transparent 60%),
+    radial-gradient(900px 650px at 8% 18%, rgba(10, 95, 62, 0.05), transparent 55%),
+    radial-gradient(1200px 900px at 50% 115%, rgba(12, 34, 22, 0.6), transparent 60%),
+    var(--bg);
+}
+
+.blob-a {
+  background: radial-gradient(circle, rgba(16, 74, 50, 0.32), transparent 65%);
+}
+.blob-b {
+  background: radial-gradient(circle, rgba(10, 58, 44, 0.28), transparent 65%);
+}
+.blob-c {
+  background: radial-gradient(circle, rgba(20, 60, 40, 0.22), transparent 65%);
+}
+
+/* Teks aksen: emerald lebih terang supaya terbaca di latar gelap */
+.kicker,
+.cap,
+.tl-date,
+.statement-text em,
+.nav a.is-active,
+.logo span,
+.foot-top {
+  color: #43cf96;
+}
+
+.uni-tag,
+.doom-traits li,
+.frame-tag,
+.char .tag {
+  color: #43cf96;
+}
+
+.quote::before {
+  color: rgba(67, 207, 150, 0.35);
+}
+
+/* Elemen struktural: emerald tua */
+.pill,
+.cta,
+.chip.is-active {
+  color: #eaf5ee;
+}
+
+.pill:hover {
+  box-shadow: 0 8px 24px rgba(14, 156, 102, 0.35);
+}
+
+.cta:hover {
+  box-shadow: 0 10px 30px rgba(14, 156, 102, 0.32);
+}
+
+.chip.is-active {
+  box-shadow: 0 6px 22px rgba(14, 156, 102, 0.28);
+}
+
+/* Intro: emerald tua gelap, glyph tulang */
+.intro {
+  background: #0a5f3e;
+  color: #e6f2e9;
+}
+
+.intro-label {
+  color: #cfe6d6;
+}
+
+/* Judul: metalik emerald tua */
+.t-big {
+  background: linear-gradient(
+    180deg,
+    #eef7f0 0%,
+    #8fd8b4 36%,
+    #0e6b45 66%,
+    #58b98c 84%,
+    #0a2e1f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(14, 156, 102, 0.18))
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.4));
+}
+
+.cd-cell span {
+  color: #4cc795;
+  text-shadow: 0 0 14px rgba(14, 156, 102, 0.3);
+}
+
+.sig path {
+  stroke: #43cf96;
+}
+
+.cursor-dot {
+  background: #0e9c66;
+}
+
+.cursor-ring {
+  border-color: rgba(14, 156, 102, 0.5);
+}
+
+body.link-hover .cursor-ring {
+  border-color: #0e9c66;
+}
+
+.progress {
+  background: #0e9c66;
+}
+
+.spotlight {
+  background: radial-gradient(circle, rgba(14, 156, 102, 0.08), transparent 65%);
+}
+
+.timeline li::before {
+  background: radial-gradient(circle at 35% 35%, #43cf96, #0a3a26);
+  box-shadow: 0 0 14px rgba(14, 156, 102, 0.4);
+}
+
+.timeline li:hover::before {
+  box-shadow: 0 0 22px rgba(14, 156, 102, 0.65);
+}
+
+.divider span {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(14, 156, 102, 0.3),
+    rgba(201, 169, 89, 0.22),
+    transparent
+  );
+}
+
+.divider span::after {
+  border-color: rgba(14, 156, 102, 0.4);
+}
