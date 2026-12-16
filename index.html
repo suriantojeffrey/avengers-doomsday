@@ -38,6 +38,52 @@
       <span class="blob blob-c"></span>
     </div>
 
+    <!-- Layar intro volt -->
+    <div class="intro" id="intro" aria-hidden="true">
+      <svg class="intro-mark" viewBox="-42 -56 84 110">
+        <path
+          d="M0 -50 C -24 -50 -35 -30 -35 -12 L -35 16 C -35 36 -20 46 0 46 C 20 46 35 36 35 16 L 35 -12 C 35 -30 24 -50 0 -50 Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        />
+        <path d="M0 -40 L 0 -22" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <rect x="-22" y="-14" width="16" height="5.5" rx="2.75" fill="currentColor" />
+        <rect x="6" y="-14" width="16" height="5.5" rx="2.75" fill="currentColor" />
+      </svg>
+      <span class="intro-label">Avengers · Doomsday</span>
+    </div>
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <a class="logo" href="#atas">Avengers<span>Doomsday</span></a>
+      <nav class="nav" aria-label="Navigasi seksi">
+        <a href="#sinopsis">Sinopsis</a>
+        <a href="#doom">Sang Doom</a>
+        <a href="#tokoh">Tokoh</a>
+        <a href="#kutipan">Kata Mereka</a>
+        <a href="#fakta">Fakta</a>
+        <a href="#timeline">Timeline</a>
+      </nav>
+      <div class="top-actions">
+        <a class="pill" href="#timeline">18.12.2026</a>
+        <a class="dot" href="#atas" aria-label="Kembali ke atas">↑</a>
+      </div>
+    </div>
+
+    <!-- Garis kontur topografi -->
+    <svg class="contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="var(--line)" stroke-width="1">
+        <path d="M-40 180 C 240 120, 420 260, 720 200 S 1200 80, 1500 180" />
+        <path d="M-40 320 C 260 260, 460 400, 760 330 S 1240 220, 1500 320" />
+        <path d="M-40 470 C 280 410, 500 550, 800 480 S 1260 370, 1500 470" />
+        <path d="M-40 620 C 300 560, 540 700, 840 630 S 1280 520, 1500 620" />
+        <path d="M-40 770 C 320 710, 580 850, 880 780 S 1300 670, 1500 770" />
+        <path d="M180 -40 C 240 200, 120 420, 220 640 S 180 820, 260 960" />
+        <path d="M1180 -40 C 1240 220, 1120 440, 1220 660 S 1180 840, 1260 980" />
+      </g>
+    </svg>
+
     <!-- ================= HERO ================= -->
     <header class="hero" id="atas">
       <!-- Gambar latar: Doom di depan kaca patri -->
@@ -76,16 +122,24 @@
     </header>
 
     <!-- ================= NAV ================= -->
-    <nav class="nav glass" aria-label="Navigasi seksi">
-      <a href="#sinopsis">Sinopsis</a>
-      <a href="#doom">Sang Doom</a>
-      <a href="#tokoh">Tokoh</a>
-      <a href="#kutipan">Kata Mereka</a>
-      <a href="#fakta">Fakta</a>
-      <a href="#timeline">Timeline</a>
-    </nav>
 
     <main>
+    <!-- ================= PERNYATAAN ================= -->
+    <section class="statement">
+      <p class="statement-text reveal">
+        Multiverse boleh runtuh — <em>satu kehendak</em> menolak runtuh bersama.
+      </p>
+      <svg class="sig reveal" viewBox="0 0 120 40" aria-hidden="true">
+        <path
+          d="M6 26 C 18 8, 26 8, 30 20 C 34 32, 44 30, 50 16 C 56 4, 66 6, 70 18 C 74 30, 86 28, 92 14 C 96 6, 106 8, 114 18"
+          fill="none"
+          stroke="var(--volt)"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </section>
+
       <!-- ================= SINOPSIS ================= -->
       <section id="sinopsis" class="section">
         <p class="kicker reveal">01 · Synopsis</p>
@@ -181,23 +235,50 @@
           resmi.
         </p>
 
-        <div class="gallery-strip">
-          <figure class="glass glass-card reveal" data-tilt data-glare>
-            <div class="card-art">
-              <img
-                src="assets/latveria.jpg"
-                alt="Kastel Latveria di malam hari dengan aurora hijau"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="card-body">
-              <h3>Latveria</h3>
-              <p>Latveria — takhta Doctor Doom (Earth-828).</p>
-            </figcaption>
+        <div class="collage">
+          <figure class="citem c1 reveal" data-tilt data-glare>
+            <span class="cap">Latveria, Earth-828</span>
+            <img
+              src="assets/latveria.jpg"
+              alt="Latveria — takhta Doctor Doom"
+              loading="lazy"
+              data-speed="0.03"
+            />
           </figure>
 
-          <figure class="glass glass-card reveal" data-tilt data-glare>
-            <div class="card-art">
+          <figure class="citem c2 reveal" data-tilt data-glare>
+            <span class="cap">Still produksi #1</span>
+            <img
+              src="assets/imdb/still-1.jpg"
+              alt="Still resmi produksi"
+              loading="lazy"
+              data-speed="0.05"
+            />
+          </figure>
+
+          <figure class="citem c3 reveal" data-tilt data-glare>
+            <span class="cap">Poster teater resmi</span>
+            <img
+              src="assets/imdb/poster.jpg"
+              alt="Poster teater resmi"
+              loading="lazy"
+              data-speed="-0.06"
+            />
+          </figure>
+
+          <figure class="citem c4 mono reveal" data-tilt data-glare>
+            <span class="cap">Still produksi #2</span>
+            <img
+              src="assets/imdb/still-2.jpg"
+              alt="Still resmi produksi (monokrom)"
+              loading="lazy"
+              data-speed="0.08"
+            />
+          </figure>
+
+          <figure class="citem c5 reveal" data-tilt data-glare>
+            <span class="cap">Kaca patri — elemen poster</span>
+            <div class="caArt" data-speed="-0.04">
               <!-- Jendela kaca patri (inspirasi poster resmi Doomsday) -->
               <svg
                 class="window-svg"
@@ -345,80 +426,6 @@
                 </g>
               </svg>
             </div>
-            <figcaption class="card-body">
-              <h3>Kaca Patri Hijau</h3>
-              <p>Kaca patri hijau — elemen poster resmi, dirender ulang sebagai SVG.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="glass glass-card reveal" data-tilt data-glare>
-            <div class="card-art">
-              <img
-                src="assets/imdb/poster.jpg"
-                alt="Poster resmi Avengers: Doomsday (IMDb)"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="card-body">
-              <h3>Poster Resmi</h3>
-              <p>Poster teater resmi (IMDb).</p>
-            </figcaption>
-          </figure>
-
-          <figure class="glass glass-card reveal" data-tilt data-glare>
-            <div class="card-art">
-              <img
-                src="assets/imdb/still-1.jpg"
-                alt="Still resmi Avengers: Doomsday (IMDb)"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="card-body">
-              <h3>Still Resmi</h3>
-              <p>Still produksi #1 (IMDb).</p>
-            </figcaption>
-          </figure>
-
-          <figure class="glass glass-card reveal" data-tilt data-glare>
-            <div class="card-art">
-              <img
-                src="assets/imdb/still-2.jpg"
-                alt="Still resmi Avengers: Doomsday (IMDb)"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="card-body">
-              <h3>Still Resmi</h3>
-              <p>Still produksi #2 (IMDb).</p>
-            </figcaption>
-          </figure>
-
-          <figure class="glass glass-card reveal" data-tilt data-glare>
-            <div class="card-art">
-              <img
-                src="assets/imdb/still-3.jpg"
-                alt="Still resmi Avengers: Doomsday (IMDb)"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="card-body">
-              <h3>Still Resmi</h3>
-              <p>Still produksi #3 (IMDb).</p>
-            </figcaption>
-          </figure>
-
-          <figure class="glass glass-card reveal" data-tilt data-glare>
-            <div class="card-art">
-              <img
-                src="assets/imdb/still-4.jpg"
-                alt="Still resmi Avengers: Doomsday (IMDb)"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="card-body">
-              <h3>Still Resmi</h3>
-              <p>Still produksi #4 (IMDb).</p>
-            </figcaption>
           </figure>
         </div>
       </section>
@@ -585,21 +592,11 @@
 
     <!-- ================= FOOTER ================= -->
     <footer class="footer">
-      <div class="glass foot-card reveal" data-glare>
-        <img
-          class="foot-logo"
-          src="assets/logo-marvel.webp"
-          alt="Logo Avengers: Doomsday"
-          loading="lazy"
-        />
-        <p class="foot-title">Avengers: Doomsday — <span>Kaca Doom</span></p>
-        <p>
-          Fan project, bukan situs resmi Marvel. Fakta berdasarkan Wikipedia per
-          Desember 2026. Tema gelap + kaca patri hijau, terinspirasi poster resmi film.
-        </p>
-        <p class="foot-credit">
-          <a href="#atas">↑ Kembali ke atas</a>
-        </p>
+      <p class="foot-big reveal">Doomsday</p>
+      <div class="foot-meta reveal">
+        <p>Fan project — bukan situs resmi Marvel.</p>
+        <p>Fakta: Wikipedia · Marvel.com · IMDb (Des 2026)</p>
+        <a class="foot-top" href="#atas">↑ Kembali ke atas</a>
       </div>
     </footer>
 

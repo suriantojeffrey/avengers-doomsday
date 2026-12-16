@@ -1404,3 +1404,497 @@ body.spot-on .spotlight {
     animation: none;
   }
 }
+
+/* ============================================================
+   REFRESH "LANDO-STYLE" — bahasa desain landonorris.com,
+   kulit & jiwa Avengers: Doomsday (olive-hitam, emerald asam,
+   emas takhta, garis kontur, kolase foto berlabel).
+   ============================================================ */
+
+:root {
+  --bg: #141a11;
+  --volt: #7ce8ac;
+  --gold: #c9a959;
+  --ink: #0c130d;
+  --line: rgba(124, 232, 172, 0.12);
+  --glass-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.012) 45%,
+    rgba(124, 232, 172, 0.02)
+  );
+  --glass-border: rgba(160, 200, 175, 0.13);
+}
+
+html {
+  scroll-padding-top: 120px;
+}
+
+body {
+  background:
+    radial-gradient(1100px 750px at 82% -10%, rgba(124, 232, 172, 0.05), transparent 60%),
+    radial-gradient(900px 650px at 8% 18%, rgba(201, 169, 89, 0.04), transparent 55%),
+    radial-gradient(1200px 900px at 50% 115%, rgba(30, 42, 24, 0.5), transparent 60%),
+    var(--bg);
+}
+
+.ambient::after {
+  background: radial-gradient(120% 95% at 50% 42%, transparent 55%, rgba(9, 13, 7, 0.55) 100%);
+}
+
+.blob-a {
+  background: radial-gradient(circle, rgba(52, 84, 44, 0.3), transparent 65%);
+}
+.blob-b {
+  background: radial-gradient(circle, rgba(38, 66, 52, 0.28), transparent 65%);
+}
+.blob-c {
+  background: radial-gradient(circle, rgba(66, 74, 40, 0.22), transparent 65%);
+}
+
+.hero {
+  padding-top: 150px;
+}
+
+.hero-art::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 21, 13, 0.94) 0%,
+      rgba(16, 21, 13, 0.7) 34%,
+      rgba(16, 21, 13, 0.16) 62%,
+      rgba(16, 21, 13, 0.04) 100%
+    ),
+    linear-gradient(180deg, rgba(16, 21, 13, 0.55), rgba(16, 21, 13, 0.05) 40%, rgba(16, 21, 13, 0.92));
+}
+
+.spotlight {
+  background: radial-gradient(circle, rgba(124, 232, 172, 0.06), transparent 65%);
+}
+
+/* ---------- Layar intro volt ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--volt);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.8s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.8s ease;
+}
+
+.intro.done {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.intro-mark {
+  width: 72px;
+  height: auto;
+}
+
+.intro-label {
+  position: absolute;
+  bottom: 30px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-transform: uppercase;
+}
+
+/* ---------- Topbar ala Lando ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 30px;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f0f6ee;
+  text-decoration: none;
+}
+
+.logo span {
+  display: block;
+  color: var(--volt);
+}
+
+.nav {
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+  display: flex;
+  gap: 2px;
+}
+
+.nav a {
+  padding: 7px 11px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(226, 236, 227, 0.66);
+}
+
+.nav a:hover {
+  color: #eef5ec;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav a.is-active {
+  background: none;
+  color: var(--volt);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--volt);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 232, 172, 0.3);
+}
+
+.dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(226, 236, 227, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: #eef5ec;
+  text-decoration: none;
+  font-size: 0.9rem;
+  backdrop-filter: blur(8px);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.dot:hover {
+  background: var(--volt);
+  color: var(--ink);
+}
+
+/* ---------- Garis kontur topografi ---------- */
+.contours {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+main,
+.hero,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Pernyataan + tanda tangan ---------- */
+.statement {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 150px 26px 40px;
+}
+
+.statement-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 3.8vw, 2.7rem);
+  line-height: 1.3;
+  color: #e7efe6;
+}
+
+.statement-text em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--volt);
+}
+
+.sig {
+  width: 118px;
+  margin-top: 22px;
+  display: block;
+}
+
+/* ---------- Kolase foto berlabel ---------- */
+.collage {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.citem {
+  margin: 0;
+}
+
+.cap {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--volt);
+}
+
+.citem img,
+.citem .caArt {
+  width: 100%;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+  transform: translate3d(0, var(--py, 0px), 0);
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.citem .caArt {
+  aspect-ratio: 4 / 3;
+  background: #10160d;
+  overflow: hidden;
+}
+
+.citem .caArt svg {
+  width: 100%;
+  height: 100%;
+}
+
+.citem img {
+  aspect-ratio: 16 / 10;
+}
+
+.citem:hover img,
+.citem:hover .caArt {
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.03);
+}
+
+.c1 {
+  grid-column: 1 / span 7;
+}
+.c2 {
+  grid-column: 8 / span 5;
+  margin-top: 70px;
+}
+.c3 {
+  grid-column: 2 / span 4;
+  margin-top: -10px;
+}
+.c4 {
+  grid-column: 6 / span 5;
+  margin-top: 46px;
+}
+.c5 {
+  grid-column: 9 / span 4;
+  margin-top: -24px;
+}
+
+.c3 img {
+  aspect-ratio: 3 / 4;
+}
+
+.mono img {
+  filter: grayscale(1) contrast(1.06);
+}
+
+/* ---------- Label kecil ala Lando di kartu ---------- */
+.kicker {
+  color: var(--volt);
+}
+
+.uni-tag,
+.doom-traits li,
+.frame-tag,
+.char .tag {
+  color: var(--volt);
+}
+
+.cd-cell span {
+  color: var(--volt);
+  text-shadow: 0 0 14px rgba(124, 232, 172, 0.25);
+}
+
+.quote::before {
+  color: rgba(124, 232, 172, 0.3);
+}
+
+.divider span {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 232, 172, 0.25),
+    rgba(201, 169, 89, 0.22),
+    transparent
+  );
+}
+
+.divider span::after {
+  border-color: rgba(124, 232, 172, 0.35);
+}
+
+.timeline li::before {
+  background: radial-gradient(circle at 35% 35%, #7ce8ac, #274a35);
+  box-shadow: 0 0 14px rgba(124, 232, 172, 0.35);
+}
+
+.timeline li:hover::before {
+  box-shadow: 0 0 22px rgba(124, 232, 172, 0.6);
+}
+
+.tl-date {
+  color: var(--volt);
+}
+
+.cta {
+  background: var(--volt);
+  border-color: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cta:hover {
+  border-color: transparent;
+  box-shadow: 0 10px 30px rgba(124, 232, 172, 0.28);
+}
+
+.chip.is-active {
+  background: var(--volt);
+  color: var(--ink);
+  box-shadow: 0 6px 22px rgba(124, 232, 172, 0.25);
+}
+
+/* ---------- Footer tipografi raksasa ---------- */
+.footer {
+  max-width: none;
+  margin: 120px 0 0;
+  padding: 0 30px 60px;
+  text-align: left;
+}
+
+.foot-big {
+  margin: 0 0 34px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.4rem, 15vw, 12rem);
+  line-height: 0.86;
+  letter-spacing: 0.04em;
+  color: #dfe8dd;
+  text-transform: uppercase;
+}
+
+.foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 34px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 22px;
+}
+
+.foot-meta p {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.foot-top {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--volt);
+  text-decoration: none;
+}
+
+.foot-top:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsif refresh ---------- */
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .topbar {
+    padding: 14px 18px;
+  }
+
+  .c1,
+  .c2,
+  .c3,
+  .c4,
+  .c5 {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .statement {
+    padding: 100px 22px 20px;
+  }
+
+  .foot-big {
+    font-size: clamp(3rem, 18vw, 7rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    transition: none;
+  }
+
+  .citem img,
+  .citem .caArt {
+    transition: none;
+  }
+}

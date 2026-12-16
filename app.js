@@ -506,3 +506,36 @@ if (!reduceMotion && (heroImg || bandImg)) {
     { passive: true }
   );
 }
+
+// ---------- 7. Intro volt + parallax kolase ----------
+
+const introEl = document.getElementById("intro");
+if (introEl) {
+  const jeda = reduceMotion ? 0 : 900;
+  setTimeout(() => introEl.classList.add("done"), jeda);
+  setTimeout(() => introEl.remove(), jeda + 1200);
+}
+
+const parallaxItems = [...document.querySelectorAll(".collage [data-speed]")];
+if (parallaxItems.length && !reduceMotion) {
+  let raf = null;
+  const jalan = () => {
+    raf = null;
+    for (const el of parallaxItems) {
+      const r = el.getBoundingClientRect();
+      const tengah = r.top + r.height / 2 - innerHeight / 2;
+      el.style.setProperty(
+        "--py",
+        `${(tengah * parseFloat(el.dataset.speed)).toFixed(1)}px`
+      );
+    }
+  };
+  addEventListener(
+    "scroll",
+    () => {
+      if (!raf) raf = requestAnimationFrame(jalan);
+    },
+    { passive: true }
+  );
+  jalan();
+}
