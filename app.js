@@ -46,11 +46,11 @@ if (tick()) {
 
 // Warna aksen per tim (dipakai kartu karakter lewat CSS var --c).
 const TIM = {
-  doom: { label: "Latveria", warna: "#7fb89a" },
-  f4: { label: "Fantastic Four", warna: "#7fa3c4" },
-  xmen: { label: "X-Men", warna: "#c8b478" },
-  avengers: { label: "Avengers", warna: "#c48383" },
-  wakanda: { label: "Wakanda & Talokan", warna: "#a396c4" },
+  doom: { label: "Latveria", warna: "#4fdc85" },
+  f4: { label: "Fantastic Four", warna: "#5da3e0" },
+  xmen: { label: "X-Men", warna: "#e3c243" },
+  avengers: { label: "Avengers", warna: "#e06a6a" },
+  wakanda: { label: "Wakanda & Talokan", warna: "#9d8ae0" },
 };
 
 // n = nama tokoh, a = aktor, t = kunci tim, d = deskripsi singkat
@@ -529,6 +529,71 @@ if (parallaxItems.length && !reduceMotion) {
         `${(tengah * parseFloat(el.dataset.speed)).toFixed(1)}px`
       );
     }
+  };
+  addEventListener(
+    "scroll",
+    () => {
+      if (!raf) raf = requestAnimationFrame(jalan);
+    },
+    { passive: true }
+  );
+  jalan();
+}
+
+// ---------- 8. Kursor kustom + progress scroll ----------
+
+if (canHover) {
+  const dot = document.createElement("div");
+  dot.className = "cursor-dot";
+  const ring = document.createElement("div");
+  ring.className = "cursor-ring";
+  document.body.append(dot, ring);
+
+  let mx = -100;
+  let my = -100;
+  let rx = -100;
+  let ry = -100;
+
+  addEventListener(
+    "pointermove",
+    (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    },
+    { passive: true }
+  );
+
+  const loop = () => {
+    rx += (mx - rx) * 0.16;
+    ry += (my - ry) * 0.16;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+
+  addEventListener(
+    "pointerover",
+    (e) => {
+      document.body.classList.toggle(
+        "link-hover",
+        !!e.target.closest("a, button")
+      );
+    },
+    { passive: true }
+  );
+}
+
+const prog = document.createElement("div");
+prog.className = "progress";
+document.body.append(prog);
+
+{
+  let raf = null;
+  const jalan = () => {
+    raf = null;
+    const maks = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = maks > 0 ? `${((scrollY / maks) * 100).toFixed(2)}%` : "0%";
   };
   addEventListener(
     "scroll",

@@ -241,11 +241,11 @@ body {
   text-indent: 0.1em;
   background: linear-gradient(
     180deg,
-    #e8f2ec 0%,
-    #b7d8c6 38%,
-    #55836d 66%,
-    #9dbfae 84%,
-    #16352a 100%
+    #f0f5e4 0%,
+    #cfe89a 38%,
+    #6f9438 66%,
+    #a9c46a 84%,
+    #24350f 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -1896,5 +1896,159 @@ main,
   .citem img,
   .citem .caArt {
     transition: none;
+  }
+}
+
+/* ============================================================
+   REFRESH 2 — lebih mengintimidasi: lime asam di hitam-olive,
+   kontras keras; UX hidup: kursor kustom, progress scroll,
+   marquee, clip-reveal gambar, divider yang menggambar diri.
+   ============================================================ */
+
+:root {
+  --bg: #0e130a;
+  --txt: #e9efe2;
+  --muted: #97a58d;
+  --volt: #c3f13c;
+  --line: rgba(195, 241, 60, 0.13);
+  --glass-border: rgba(170, 200, 150, 0.14);
+}
+
+body {
+  background:
+    radial-gradient(1100px 750px at 82% -10%, rgba(195, 241, 60, 0.05), transparent 60%),
+    radial-gradient(900px 650px at 8% 18%, rgba(201, 169, 89, 0.04), transparent 55%),
+    radial-gradient(1200px 900px at 50% 115%, rgba(24, 34, 16, 0.55), transparent 60%),
+    var(--bg);
+}
+
+.ambient::after {
+  background: radial-gradient(120% 95% at 50% 42%, transparent 52%, rgba(5, 8, 3, 0.7) 100%);
+}
+
+.blob-a {
+  background: radial-gradient(circle, rgba(58, 84, 26, 0.3), transparent 65%);
+}
+.blob-b {
+  background: radial-gradient(circle, rgba(34, 62, 40, 0.26), transparent 65%);
+}
+.blob-c {
+  background: radial-gradient(circle, rgba(70, 78, 30, 0.2), transparent 65%);
+}
+
+/* ---------- Kursor kustom (titik + ring) ---------- */
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--volt);
+  z-index: 95;
+  pointer-events: none;
+}
+
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(195, 241, 60, 0.45);
+  border-radius: 50%;
+  z-index: 95;
+  pointer-events: none;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    border-color 0.25s ease;
+}
+
+body.link-hover .cursor-ring {
+  width: 54px;
+  height: 54px;
+  border-color: var(--volt);
+}
+
+/* ---------- Progress scroll ---------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--volt);
+  z-index: 96;
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--glass-border);
+  padding: 14px 0;
+  margin-top: 50px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: slide 30s linear infinite;
+}
+
+.marquee-track span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(233, 239, 226, 0.42);
+  white-space: nowrap;
+  padding-right: 48px;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Clip-reveal gambar kolase ---------- */
+.citem img,
+.citem .caArt {
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.9s cubic-bezier(0.7, 0, 0.2, 1),
+    transform 0.6s ease,
+    filter 0.6s ease;
+}
+
+.citem.in img,
+.citem.in .caArt {
+  clip-path: inset(0 0 0% 0);
+}
+
+/* ---------- Divider menggambar diri ---------- */
+.divider span {
+  transform: scaleX(0);
+  transition: transform 1.1s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.divider.in span {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+
+  .citem img,
+  .citem .caArt {
+    clip-path: none;
+  }
+
+  .divider span {
+    transform: none;
   }
 }
