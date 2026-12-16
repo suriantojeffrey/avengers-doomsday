@@ -22,7 +22,8 @@
   --glass-border: rgba(120, 220, 175, 0.14);
   --glass-border-hi: rgba(120, 220, 175, 0.38);
   --radius: 18px;
-  --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-quote: "Cormorant Garamond", Georgia, serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -206,24 +207,26 @@ body {
 .title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 0.92;
+  font-weight: 800;
+  line-height: 1.02;
 }
 
 .t-small {
   display: block;
-  font-size: clamp(1.5rem, 4.6vw, 2.8rem);
-  letter-spacing: 0.5em;
-  text-indent: 0.5em;
+  font-size: clamp(1.15rem, 3.4vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
   color: var(--steel);
-  margin-bottom: 0.35em;
+  margin-bottom: 0.5em;
 }
 
 .t-big {
   display: block;
-  font-size: clamp(4.6rem, 17vw, 13rem);
-  letter-spacing: 0.04em;
-  text-indent: 0.04em;
+  font-size: clamp(3.4rem, 12.5vw, 9.6rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-indent: 0.06em;
   background: linear-gradient(
     180deg,
     #f4fcf6 0%,
@@ -270,7 +273,8 @@ body {
 
 .cd-cell span {
   font-family: var(--font-display);
-  font-size: 2.6rem;
+  font-size: 2.3rem;
+  font-weight: 700;
   line-height: 1;
   color: var(--green-glow);
   font-variant-numeric: tabular-nums;
@@ -392,7 +396,7 @@ body {
 .section h2 {
   margin: 0 0 18px;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(2.4rem, 6.5vw, 4.2rem);
   line-height: 1;
   letter-spacing: 0.03em;
@@ -582,7 +586,8 @@ body {
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 3.6rem;
+  font-weight: 800;
+  font-size: 3.2rem;
   letter-spacing: 0.06em;
   color: color-mix(in srgb, var(--c) 82%, #ffffff);
   background: radial-gradient(
@@ -685,7 +690,10 @@ body {
 
 .quote p {
   margin: 14px 0 16px;
-  font-size: 1.02rem;
+  font-family: var(--font-quote);
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.45;
   color: #dce9e0;
   font-style: italic;
 }
@@ -784,8 +792,9 @@ body {
   display: inline-block;
   margin-bottom: 8px;
   font-family: var(--font-display);
-  font-size: 1.15rem;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.1em;
   color: var(--green-bright);
 }
 
@@ -856,6 +865,7 @@ body {
 
 .foot-title {
   font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.5rem;
   letter-spacing: 0.06em;
   margin: 0 0 10px;
@@ -1081,41 +1091,67 @@ body.spot-on .spotlight {
 }
 
 /* ---------- Seksi "Sang Doom" ---------- */
-.doom-grid {
+/* Panggung sinematik: key art resmi + panel kaca di atas kabut hijau */
+.doom-stage {
+  position: relative;
   margin-top: 36px;
-  display: grid;
-  grid-template-columns: minmax(250px, 400px) 1fr;
-  gap: 24px;
-  align-items: stretch;
+  min-height: 460px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
 
-.frame.tall {
-  aspect-ratio: 3 / 4;
+.doom-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 30%;
 }
 
-.doom-copy {
-  padding: 32px 30px;
+.doom-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 8, 7, 0.88) 0%,
+    rgba(4, 8, 7, 0.55) 38%,
+    rgba(4, 8, 7, 0.08) 68%,
+    transparent 100%
+  );
+}
+
+.doom-stage-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+  margin: 48px;
+  padding: 30px 30px 26px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  justify-content: center;
+  background: rgba(6, 14, 11, 0.55);
 }
 
-.doom-copy p {
+.doom-stage-copy p {
   margin: 0;
-  color: #b9c9bf;
+  color: #c3d4ca;
   font-size: 1rem;
 }
 
-.doom-copy .doom-lead {
+.doom-stage-copy .doom-lead {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
-  line-height: 1.15;
-  letter-spacing: 0.03em;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.9vw, 1.95rem);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
   color: #ecf7f0;
 }
 
-.doom-copy .doom-lead em {
+.doom-stage-copy .doom-lead em {
   color: var(--green-glow);
   font-style: normal;
 }
@@ -1186,6 +1222,7 @@ body.spot-on .spotlight {
 .band-cap strong {
   display: block;
   font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.4rem;
   letter-spacing: 0.06em;
   color: var(--green-glow);
@@ -1306,13 +1343,17 @@ body.spot-on .spotlight {
 }
 
 @media (max-width: 800px) {
-  .doom-grid {
-    grid-template-columns: 1fr;
+  .doom-stage {
+    min-height: 560px;
   }
 
-  .frame.tall {
-    aspect-ratio: 4 / 5;
-    max-width: 420px;
+  .doom-stage img {
+    object-position: 68% 22%;
+  }
+
+  .doom-stage-copy {
+    margin: 20px;
+    max-width: none;
   }
 }
 
